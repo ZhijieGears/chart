@@ -69,7 +69,9 @@ func paths(t *testing.T) map[string]string {
 var batch = map[string]struct {
 	field string
 	item  []string
-}{}
+}{
+	"render": {"charts", []string{"chart"}},
+}
 
 func item(c map[string]any, keys []string) any {
 	if len(keys) == 1 && !strings.Contains(keys[0], ":") {
@@ -206,7 +208,14 @@ func TestCasesOverHTTP(t *testing.T) {
 
 // unitCase names, for every load unit New registers, one case that uses it: the file in tests/cases and the case's
 // note (launchpad docs/platform/performance.md section 2: one case per unit).
-var unitCase = map[string]struct{ file, note string }{}
+var unitCase = map[string]struct{ file, note string }{
+	"vega":             {"render.json", "bar: one bar per category"},
+	"fonts":            {"render.json", "bar: one bar per category"},
+	"liberation":       {"render.json", "bar: one bar per category"},
+	"noto-sans-cjk-sc": {"render.json", "cjk: Chinese title, labels and axis titles"},
+	"noto-sans-arabic": {"render.json", "rtl: Arabic labels and titles in the regular weight"},
+	"noto-sans-hebrew": {"render.json", "rtl: Hebrew labels mixed with numbers"},
+}
 
 // In the lazy mode each unit loads on its first use, and several requests using it first at once are safe
 // (launchpad docs/platform/performance.md section 2); gearcheck -race runs this under the race detector in CI.

@@ -4,8 +4,20 @@ package gen
 
 import (
 	"context"
+	"io"
 	"net/url"
 	"strings"
+	"time"
+
+	"github.com/go-faster/errors"
+	ht "github.com/ogen-go/ogen/http"
+	"github.com/ogen-go/ogen/otelogen"
+	"github.com/ogen-go/ogen/uri"
+	"go.opentelemetry.io/otel/attribute"
+	"go.opentelemetry.io/otel/codes"
+	"go.opentelemetry.io/otel/metric"
+	semconv "go.opentelemetry.io/otel/semconv/v1.39.0"
+	"go.opentelemetry.io/otel/trace"
 )
 
 func trimTrailingSlashes(u *url.URL) {
@@ -15,6 +27,30 @@ func trimTrailingSlashes(u *url.URL) {
 
 // Invoker invokes operations described by OpenAPI v3 specification.
 type Invoker interface {
+	// Render invokes render operation.
+	//
+	// Each chart is drawn with Vega-Lite 6.5.0 and Vega 6.4.0 and the bundled open fonts: Liberation Sans,
+	// Serif and Mono for the generic families sans-serif (the default), serif and monospace, Noto Sans CJK
+	// SC for Chinese, Japanese and Korean characters, Noto Sans Arabic and Noto Sans Hebrew; text falls
+	// back from the font a chart names to whichever of them has the character, and right-to-left text is
+	// laid out right to left. The same chart and options give the same bytes on every machine. Dates and
+	// times are read and shown as they are written, without a time zone: an ISO 8601 date or date-time
+	// without an offset is that wall-clock time, one with an offset or Z is converted to UTC. Not drawn,
+	// with a problem naming the place in the chart (a JSON Pointer): expressions (expression: calculate
+	// and string filter transforms, expr and signal references, labelExpr, string test predicates); data
+	// or images from a URL (remote: data.url, the url channel, image marks); links (unsupported: the href
+	// channel and mark property); custom format types (unsupported); a Vega specification instead of a
+	// Vega-Lite one (unsupported); font families of no bundled font and no generic fallback
+	// (unknown_font); characters no bundled font has (missing_glyph); a chart Vega-Lite or Vega rejects
+	// (invalid, with its message); a chart with more than 100000 rows of inline data in all, or one that
+	// needs more memory than the 1 GiB of one chart (too_large). A chart of 10000 rows draws in about a
+	// second; aggregate or sample larger data first. What Vega-Lite and Vega warn about while drawing a
+	// chart that they still draw is in warnings. The SVG starts with a title element (the chart's title,
+	// else its description, else the mark type) and, when the chart has a description, a desc element; the
+	// marks carry Vega's ARIA roles and labels.
+	//
+	// POST /render
+	Render(ctx context.Context, request *RenderRequest) (*RenderOK, error)
 }
 
 // Client implements OAS client.
@@ -54,4 +90,105 @@ func (c *Client) requestURL(ctx context.Context) *url.URL {
 		return c.serverURL
 	}
 	return u
+}
+
+// Render invokes render operation.
+//
+// Each chart is drawn with Vega-Lite 6.5.0 and Vega 6.4.0 and the bundled open fonts: Liberation Sans,
+// Serif and Mono for the generic families sans-serif (the default), serif and monospace, Noto Sans CJK
+// SC for Chinese, Japanese and Korean characters, Noto Sans Arabic and Noto Sans Hebrew; text falls
+// back from the font a chart names to whichever of them has the character, and right-to-left text is
+// laid out right to left. The same chart and options give the same bytes on every machine. Dates and
+// times are read and shown as they are written, without a time zone: an ISO 8601 date or date-time
+// without an offset is that wall-clock time, one with an offset or Z is converted to UTC. Not drawn,
+// with a problem naming the place in the chart (a JSON Pointer): expressions (expression: calculate
+// and string filter transforms, expr and signal references, labelExpr, string test predicates); data
+// or images from a URL (remote: data.url, the url channel, image marks); links (unsupported: the href
+// channel and mark property); custom format types (unsupported); a Vega specification instead of a
+// Vega-Lite one (unsupported); font families of no bundled font and no generic fallback
+// (unknown_font); characters no bundled font has (missing_glyph); a chart Vega-Lite or Vega rejects
+// (invalid, with its message); a chart with more than 100000 rows of inline data in all, or one that
+// needs more memory than the 1 GiB of one chart (too_large). A chart of 10000 rows draws in about a
+// second; aggregate or sample larger data first. What Vega-Lite and Vega warn about while drawing a
+// chart that they still draw is in warnings. The SVG starts with a title element (the chart's title,
+// else its description, else the mark type) and, when the chart has a description, a desc element; the
+// marks carry Vega's ARIA roles and labels.
+//
+// POST /render
+func (c *Client) Render(ctx context.Context, request *RenderRequest) (*RenderOK, error) {
+	res, err := c.sendRender(ctx, request)
+	return res, err
+}
+
+func (c *Client) sendRender(ctx context.Context, request *RenderRequest) (res *RenderOK, err error) {
+	otelAttrs := []attribute.KeyValue{
+		otelogen.OperationID("render"),
+		semconv.HTTPRequestMethodKey.String("POST"),
+		semconv.URLTemplateKey.String("/render"),
+	}
+	otelAttrs = append(otelAttrs, c.cfg.Attributes...)
+
+	// Run stopwatch.
+	startTime := time.Now()
+	defer func() {
+		// Use floating point division here for higher precision (instead of Millisecond method).
+		elapsedDuration := time.Since(startTime)
+		c.duration.Record(ctx, float64(elapsedDuration)/float64(time.Millisecond), metric.WithAttributes(otelAttrs...))
+	}()
+
+	// Increment request counter.
+	c.requests.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+
+	// Start a span for this request.
+	ctx, span := c.cfg.Tracer.Start(ctx, RenderOperation,
+		trace.WithAttributes(otelAttrs...),
+		clientSpanKind,
+	)
+	// Track stage for error reporting.
+	var stage string
+	defer func() {
+		if err != nil {
+			span.RecordError(err)
+			span.SetStatus(codes.Error, stage)
+			c.errors.Add(ctx, 1, metric.WithAttributes(otelAttrs...))
+		}
+		span.End()
+	}()
+
+	stage = "BuildURL"
+	u := uri.Clone(c.requestURL(ctx))
+	var pathParts [1]string
+	pathParts[0] = "/render"
+	uri.AddPathParts(u, pathParts[:]...)
+
+	stage = "EncodeRequest"
+	r, err := ht.NewRequest(ctx, "POST", u)
+	if err != nil {
+		return res, errors.Wrap(err, "create request")
+	}
+	if err := encodeRenderRequest(request, r); err != nil {
+		return res, errors.Wrap(err, "encode request")
+	}
+
+	stage = "SendRequest"
+	resp, err := c.cfg.Client.Do(r)
+	if err != nil {
+		return res, errors.Wrap(err, "do request")
+	}
+	body := resp.Body
+	defer func() {
+		// Drain the body to EOF before closing, so the underlying
+		// connection can be reused by the Transport regardless of the
+		// response status code. See https://github.com/ogen-go/ogen/issues/1670.
+		_, _ = io.Copy(io.Discard, body)
+		_ = body.Close()
+	}()
+
+	stage = "DecodeResponse"
+	result, err := decodeRenderResponse(resp)
+	if err != nil {
+		return res, errors.Wrap(err, "decode response")
+	}
+
+	return result, nil
 }

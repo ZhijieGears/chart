@@ -3,7 +3,8 @@ category: A2
 language: go
 license: Apache-2.0
 contract: contract/openapi.yaml
-operations: {}
+operations:
+  render: {call: request}
 config:
   type: object
   additionalProperties: false
@@ -22,7 +23,47 @@ config:
         them (gearkit Config.Need).
 health: /healthz
 models: []
-data: []
+data:
+  - name: vega
+    file: vega.js
+    version: "6.4.0-vl6.5.0"
+    release: https://github.com/ZhijieGears/chart/releases/download/data/vega/6.4.0-vl6.5.0/vega.js
+    size: 804420
+    sha256: c1a7e926049fe02abca17c01f6317a1967cda4938deaa9daffbaffe716014112
+    license: BSD-3-Clause AND ISC
+    attribution: "Vega 6.4.0 (https://github.com/vega/vega, BSD-3-Clause) and Vega-Lite 6.5.0 (https://github.com/vega/vega-lite, BSD-3-Clause) as their npm packages build them (build/vega.min.js, build/vega-lite.min.js, with the d3 modules they bundle, ISC), and the locale definitions of d3-format 3.1.3 and d3-time-format 4.1.1 (https://github.com/d3, ISC)"
+  - name: liberation
+    file: liberation.tar
+    version: "2.1.5"
+    release: https://github.com/ZhijieGears/chart/releases/download/data/liberation/2.1.5/liberation.tar
+    size: 4374016
+    sha256: 3c6d7ca85d408008be1646eee1065657ca5c2a7296abcce613b12b9a03789f99
+    license: OFL-1.1
+    attribution: "Liberation Sans, Serif and Mono 2.1.5 (https://github.com/liberationfonts/liberation-fonts, SIL Open Font License 1.1; Digitized data copyright (c) 2010 Google Corporation with Reserved Font Arimo, Tinos and Cousine; Copyright (c) 2012 Red Hat, Inc. with Reserved Font Name Liberation)"
+  - name: noto-sans-cjk-sc
+    file: noto-sans-cjk-sc.tar
+    version: "2.004"
+    release: https://github.com/ZhijieGears/chart/releases/download/data/noto-sans-cjk-sc/2.004/noto-sans-cjk-sc.tar
+    size: 16444416
+    sha256: 19c3fe5d17002489af87abe950564550506c49a56887a7ba7b28c6f4452cfcb2
+    license: OFL-1.1
+    attribution: "Noto Sans CJK SC Regular 2.004 (https://github.com/notofonts/noto-cjk, SIL Open Font License 1.1; Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source')"
+  - name: noto-sans-arabic
+    file: noto-sans-arabic.tar
+    version: "2.013"
+    release: https://github.com/ZhijieGears/chart/releases/download/data/noto-sans-arabic/2.013/noto-sans-arabic.tar
+    size: 291840
+    sha256: 9cf8771173e3da9f843f1a277520ac62953567a6c4b1350df862f129d41f1078
+    license: OFL-1.1
+    attribution: "Noto Sans Arabic 2.013, Regular and Bold (https://github.com/notofonts/arabic, SIL Open Font License 1.1; Copyright 2022 The Noto Project Authors)"
+  - name: noto-sans-hebrew
+    file: noto-sans-hebrew.tar
+    version: "3.001"
+    release: https://github.com/ZhijieGears/chart/releases/download/data/noto-sans-hebrew/3.001/noto-sans-hebrew.tar
+    size: 41472
+    sha256: 80fdb85b408437e2c14ca60351b99e02fccaff3ebe8f9c4fc64a1956753b6f71
+    license: OFL-1.1
+    attribution: "Noto Sans Hebrew 3.001, Regular and Bold (https://github.com/notofonts/hebrew, SIL Open Font License 1.1; Copyright 2022 The Noto Project Authors)"
 provided: []
 services: []
 needs: []

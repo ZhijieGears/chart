@@ -1,0 +1,3 @@
+# Candidates in other languages, measured natively (devkit README, bench/native.yaml).
+- {part: svg, candidate: vl-convert, dir: vl-convert-native, run: [./run.sh]}
+- {part: png, candidate: resvg, dir: resvg-native, run: [./run.sh]}

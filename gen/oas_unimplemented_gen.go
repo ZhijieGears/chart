@@ -2,5 +2,48 @@
 
 package gen
 
+import (
+	"context"
+
+	ht "github.com/ogen-go/ogen/http"
+)
+
 // UnimplementedHandler is no-op Handler which returns http.ErrNotImplemented.
 type UnimplementedHandler struct{}
+
+var _ Handler = UnimplementedHandler{}
+
+// Render implements render operation.
+//
+// Each chart is drawn with Vega-Lite 6.5.0 and Vega 6.4.0 and the bundled open fonts: Liberation Sans,
+// Serif and Mono for the generic families sans-serif (the default), serif and monospace, Noto Sans CJK
+// SC for Chinese, Japanese and Korean characters, Noto Sans Arabic and Noto Sans Hebrew; text falls
+// back from the font a chart names to whichever of them has the character, and right-to-left text is
+// laid out right to left. The same chart and options give the same bytes on every machine. Dates and
+// times are read and shown as they are written, without a time zone: an ISO 8601 date or date-time
+// without an offset is that wall-clock time, one with an offset or Z is converted to UTC. Not drawn,
+// with a problem naming the place in the chart (a JSON Pointer): expressions (expression: calculate
+// and string filter transforms, expr and signal references, labelExpr, string test predicates); data
+// or images from a URL (remote: data.url, the url channel, image marks); links (unsupported: the href
+// channel and mark property); custom format types (unsupported); a Vega specification instead of a
+// Vega-Lite one (unsupported); font families of no bundled font and no generic fallback
+// (unknown_font); characters no bundled font has (missing_glyph); a chart Vega-Lite or Vega rejects
+// (invalid, with its message); a chart with more than 100000 rows of inline data in all, or one that
+// needs more memory than the 1 GiB of one chart (too_large). A chart of 10000 rows draws in about a
+// second; aggregate or sample larger data first. What Vega-Lite and Vega warn about while drawing a
+// chart that they still draw is in warnings. The SVG starts with a title element (the chart's title,
+// else its description, else the mark type) and, when the chart has a description, a desc element; the
+// marks carry Vega's ARIA roles and labels.
+//
+// POST /render
+func (UnimplementedHandler) Render(ctx context.Context, req *RenderRequest) (r *RenderOK, _ error) {
+	return r, ht.ErrNotImplemented
+}
+
+// NewError creates *ProblemStatusCode from error returned by handler.
+//
+// Used for common default response.
+func (UnimplementedHandler) NewError(ctx context.Context, err error) (r *ProblemStatusCode) {
+	r = new(ProblemStatusCode)
+	return r
+}

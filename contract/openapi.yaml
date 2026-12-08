@@ -2,9 +2,60 @@ openapi: 3.0.3
 info:
   title: chart
   version: 0.1.0
+  description: |
+    Charts drawn on the server as SVG or PNG from data and a declarative chart spec. A chart is a Vega-Lite 6
+    specification (https://vega.github.io/vega-lite/docs/spec.html) with its data inline: line, bar, pie (arc),
+    scatter (point), Gantt (bar with x and x2) and heatmap (rect) charts, and the rest of Vega-Lite's marks,
+    layers, facets and concatenations, drawn as the Vega-Lite reference implementation draws them.
+    A chart holds no expressions: whatever must be computed is computed before the call and passed in the data.
+    The operation takes a batch with one set of options and returns one result per chart, in the same order. A
+    chart that cannot be drawn is a normal result (valid: false with the problems found), not an error; errors are
+    only for requests that cannot be processed at all.
   license:
     name: Apache-2.0
-paths: {}
+paths:
+  /render:
+    post:
+      operationId: render
+      summary: Draw Vega-Lite charts as SVG or PNG
+      description: |
+        Each chart is drawn with Vega-Lite 6.5.0 and Vega 6.4.0 and the bundled open fonts: Liberation Sans, Serif
+        and Mono for the generic families sans-serif (the default), serif and monospace, Noto Sans CJK SC for Chinese,
+        Japanese and Korean characters, Noto Sans Arabic and Noto Sans Hebrew; text falls back from the font a
+        chart names to whichever of them has the character, and right-to-left text is laid out right to left. The
+        same chart and options give the same bytes on every machine.
+        Dates and times are read and shown as they are written, without a time zone: an ISO 8601 date or date-time
+        without an offset is that wall-clock time, one with an offset or Z is converted to UTC.
+        Not drawn, with a problem naming the place in the chart (a JSON Pointer): expressions (expression: calculate
+        and string filter transforms, expr and signal references, labelExpr, string test predicates); data or
+        images from a URL (remote: data.url, the url channel, image marks); links (unsupported: the href channel and
+        mark property); custom format types (unsupported); a Vega specification instead of a Vega-Lite one
+        (unsupported); font families of no bundled font and no generic fallback (unknown_font); characters no
+        bundled font has (missing_glyph); a chart Vega-Lite or Vega rejects (invalid, with its message); a chart
+        with more than 100000 rows of inline data in all, or one that needs more memory than the 1 GiB of one chart
+        (too_large). A chart of 10000 rows draws in about a second; aggregate or sample larger data first. What Vega-Lite and Vega warn about while
+        drawing a chart that they still draw is in warnings.
+        The SVG starts with a title element (the chart's title, else its description, else the mark type) and,
+        when the chart has a description, a desc element; the marks carry Vega's ARIA roles and labels.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/RenderRequest'}
+      responses:
+        '200':
+          description: One result per chart
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [locale, results]
+                properties:
+                  locale: {$ref: '#/components/schemas/LocaleUsed'}
+                  results:
+                    type: array
+                    items: {$ref: '#/components/schemas/RenderResult'}
+        default: {$ref: '#/components/responses/Problem'}
 components:
   responses:
     Problem:
@@ -26,3 +77,94 @@ components:
           type: boolean
           description: True when the same request may succeed later (unavailable, timed out); false when it never will
         detail: {type: string}
+    RenderRequest:
+      type: object
+      required: [charts]
+      additionalProperties: false
+      properties:
+        format:
+          type: string
+          enum: [svg, png]
+          default: svg
+          description: svg is the SVG document as text; png is an 8-bit RGBA PNG image of the same drawing
+        scale:
+          type: number
+          minimum: 0.25
+          maximum: 8
+          default: 1
+          description: PNG pixels per SVG pixel (2 for a sharp image on a high-density screen or in print); png only
+        locale: {$ref: '#/components/schemas/Locale'}
+        charts:
+          type: array
+          minItems: 1
+          maxItems: 50
+          items: {$ref: '#/components/schemas/Chart'}
+    Chart:
+      type: object
+      additionalProperties: true
+      description: |
+        A Vega-Lite 6 specification (https://vega.github.io/schema/vega-lite/v6.json) with its data inline, in
+        data.values or datasets.
+    Locale:
+      type: string
+      description: |
+        The locale of number and date formats in axes, legends and labels: the decimal and thousands separators, the
+        currency, and the names of months and days (the d3-format and d3-time-format locale definitions). A locale
+        that only one of the two has takes the other's first locale of the same language, else en-US; locale in the
+        response says which were used.
+      default: en-US
+      enum: [ar-001, ar-AE, ar-BH, ar-DJ, ar-DZ, ar-EG, ar-EH, ar-ER, ar-IL, ar-IQ, ar-JO, ar-KM, ar-KW, ar-LB, ar-LY,
+        ar-MA, ar-MR, ar-OM, ar-PS, ar-QA, ar-SA, ar-SD, ar-SO, ar-SS, ar-SY, ar-TD, ar-TN, ar-YE, ca-ES, cs-CZ, da-DK,
+        de-CH, de-DE, en-CA, en-GB, en-IE, en-IN, en-US, es-BO, es-ES, es-MX, fa-IR, fi-FI, fr-CA, fr-FR, he-IL, hr-HR,
+        hu-HU, it-IT, ja-JP, ko-KR, mk-MK, nb-NO, nl-BE, nl-NL, pl-PL, pt-BR, pt-PT, ru-RU, sl-SI, sv-SE, tr-TR, uk-UA,
+        vi-VN, zh-CN, zh-TW]
+    LocaleUsed:
+      type: object
+      required: [number, time]
+      properties:
+        number: {type: string, description: The d3-format locale the numbers were formatted in}
+        time: {type: string, description: The d3-time-format locale the dates were formatted in}
+    RenderResult:
+      type: object
+      required: [valid, problems, warnings]
+      properties:
+        valid:
+          type: boolean
+          description: True when the chart was drawn; false with the problems that kept it from being drawn
+        problems:
+          type: array
+          items: {$ref: '#/components/schemas/ChartProblem'}
+        warnings:
+          type: array
+          items: {type: string}
+          description: What Vega-Lite and Vega warned about while drawing the chart, in their words, for example a field type they replaced
+        svg:
+          type: string
+          description: The SVG document; format svg
+        png:
+          type: string
+          format: byte
+          description: The PNG image; format png
+        width:
+          type: integer
+          description: Width of the drawing, SVG pixels for svg and image pixels for png
+        height:
+          type: integer
+          description: Height of the drawing, as width
+    ChartProblem:
+      type: object
+      required: [problem, path]
+      properties:
+        problem:
+          type: string
+          x-extensible-enum: [expression, remote, unsupported, unknown_font, missing_glyph, invalid, too_large]
+          description: |
+            expression, remote, unsupported, unknown_font, missing_glyph, invalid or too_large, as the operation
+            describes them. More values may come; a caller that does not know one treats the chart as not drawn for
+            another reason.
+        path:
+          type: string
+          description: JSON Pointer (RFC 6901) to the part of the chart the problem is in; empty for the whole chart
+        detail:
+          type: string
+          description: What is wrong, in English, for example the message of Vega-Lite or the characters missing

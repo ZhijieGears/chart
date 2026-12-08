@@ -1,0 +1,17 @@
+[package]
+name = "resvg-native"
+version = "0.0.0"
+edition = "2024"
+publish = false
+license = "Apache-2.0"
+
+[dependencies]
+resvg = "=0.51.0"
+serde_json = "1"
+base64 = "0.22"
+libc = "0.2"
+png = "0.18"
+ttf-parser = "0.25"
+
+[profile.release]
+debug = false

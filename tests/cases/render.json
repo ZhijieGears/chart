@@ -1,0 +1,3205 @@
+{
+  "cases": [
+    {
+      "chart": {
+        "data": {
+          "values": [
+            {
+              "region": "North",
+              "sales": 28
+            },
+            {
+              "region": "South",
+              "sales": 55
+            },
+            {
+              "region": "East",
+              "sales": 43
+            },
+            {
+              "region": "West",
+              "sales": 91
+            }
+          ]
+        },
+        "encoding": {
+          "x": {
+            "field": "region",
+            "type": "nominal"
+          },
+          "y": {
+            "field": "sales",
+            "type": "quantitative"
+          }
+        },
+        "mark": "bar",
+        "title": "Sales by region"
+      },
+      "height": 381,
+      "note": "bar: one bar per category",
+      "params": {},
+      "problems": [],
+      "source": "reference",
+      "valid": true,
+      "width": 138
+    },
+    {
+      "chart": {
+        "data": {
+          "values": [
+            {
+              "region": "North",
+              "sales": 28
+            },
+            {
+              "region": "South",
+              "sales": 55
+            },
+            {
+              "region": "East",
+              "sales": 43
+            },
+            {
+              "region": "West",
+              "sales": 91
+            }
+          ]
+        },
+        "encoding": {
+          "x": {
+            "field": "sales",
+            "title": "Sales (k)",
+            "type": "quantitative"
+          },
+          "y": {
+            "field": "region",
+            "sort": "-x",
+            "type": "nominal"
+          }
+        },
+        "mark": "bar",
+        "title": "Sales by region",
+        "width": 300
+      },
+      "height": 139,
+      "note": "bar: horizontal, sorted by value, labels at 0 degrees",
+      "params": {},
+      "problems": [],
+      "source": "reference",
+      "valid": true,
+      "width": 360
+    },
+    {
+      "chart": {
+        "data": {
+          "values": [
+            {
+              "quarter": "Q1",
+              "region": "North",
+              "sales": 10
+            },
+            {
+              "quarter": "Q1",
+              "region": "South",
+              "sales": 20
+            },
+            {
+              "quarter": "Q2",
+              "region": "North",
+              "sales": 15
+            },
+            {
+              "quarter": "Q2",
+              "region": "South",
+              "sales": 5
+            },
+            {
+              "quarter": "Q3",
+              "region": "North",
+              "sales": 22
+            },
+            {
+              "quarter": "Q3",
+              "region": "South",
+              "sales": 18
+            }
+          ]
+        },
+        "encoding": {
+          "color": {
+            "field": "region",
+            "type": "nominal"
+          },
+          "x": {
+            "field": "quarter",
+            "type": "ordinal"
+          },
+          "y": {
+            "field": "sales",
+            "type": "quantitative"
+          }
+        },
+        "mark": "bar",
+        "title": "Quarterly sales"
+      },
+      "height": 368,
+      "note": "bar: stacked by a nominal color with a legend",
+      "params": {},
+      "problems": [],
+      "source": "reference",
+      "valid": true,
+      "width": 165
+    },
+    {
+      "chart": {
+        "data": {
+          "values": [
+            {
+              "quarter": "Q1",
+              "region": "North",
+              "sales": 10
+            },
+            {
+              "quarter": "Q1",
+              "region": "South",
+              "sales": 20
+            },
+            {
+              "quarter": "Q2",
+              "region": "North",
+              "sales": 15
+            },
+            {
+              "quarter": "Q2",
+              "region": "South",
+              "sales": 5
+            },
+            {
+              "quarter": "Q3",
+              "region": "North",
+              "sales": 22
+            },
+            {
+              "quarter": "Q3",
+              "region": "South",
+              "sales": 18
+            }
+          ]
+        },
+        "encoding": {
+          "color": {
+            "field": "region",
+            "type": "nominal"
+          },
+          "x": {
+            "axis": {
+              "labelAngle": 0
+            },
+            "field": "quarter",
+            "type": "ordinal"
+          },
+          "xOffset": {
+            "field": "region"
+          },
+          "y": {
+            "field": "sales",
+            "type": "quantitative"
+          }
+        },
+        "mark": "bar",
+        "title": "Quarterly sales"
+      },
+      "height": 364,
+      "note": "bar: grouped with xOffset",
+      "params": {},
+      "problems": [],
+      "source": "reference",
+      "valid": true,
+      "width": 265
+    },
+    {
+      "chart": {
+        "data": {
+          "values": [
+            {
+              "quarter": "Q1",
+              "region": "North",
+              "sales": 10
+            },
+            {
+              "quarter": "Q1",
+              "region": "South",
+              "sales": 20
+            },
+            {
+              "quarter": "Q2",
+              "region": "North",
+              "sales": 15
+            },
+            {
+              "quarter": "Q2",
+              "region": "South",
+              "sales": 5
+            },
+            {
+              "quarter": "Q3",
+              "region": "North",
+              "sales": 22
+            },
+            {
+              "quarter": "Q3",
+              "region": "South",
+              "sales": 18
+            }
+          ]
+        },
+        "description": "Total sales per quarter",
+        "encoding": {
+          "x": {
+            "field": "quarter",
+            "type": "ordinal"
+          },
+          "y": {
+            "aggregate": "sum",
+            "field": "sales",
+            "title": "Total sales",
+            "type": "quantitative"
+          }
+        },
+        "mark": "bar"
+      },
+      "height": 351,
+      "note": "bar: the sum of rows by category (aggregate)",
+      "params": {},
+      "problems": [],
+      "source": "reference",
+      "valid": true,
+      "width": 104
+    },
+    {
+      "chart": {
+        "data": {
+          "values": [
+            {
+              "month": "2026-01-01",
+              "value": 3
+            },
+            {
+              "month": "2026-02-01",
+              "value": 7
+            },
+            {
+              "month": "2026-03-01",
+              "value": 5
+            },
+            {
+              "month": "2026-04-01",
+              "value": 9
+            },
+            {
+              "month": "2026-05-01",
+              "value": 12
+            },
+            {
+              "month": "2026-06-01",
+              "value": 11
+            },
+            {
+              "month": "2026-07-01",
+              "value": 15
+            },
+            {
+              "month": "2026-08-01",
+              "value": 14
+            },
+            {
+              "month": "2026-09-01",
+              "value": 10
+            },
+            {
+              "month": "2026-10-01",
+              "value": 8
+            },
+            {
+              "month": "2026-11-01",
+              "value": 6
+            },
+            {
+              "month": "2026-12-01",
+              "value": 9
+            }
+          ]
+        },
+        "encoding": {
+          "x": {
+            "field": "month",
+            "type": "temporal"
+          },
+          "y": {
+            "field": "value",
+            "type": "quantitative"
+          }
+        },
+        "mark": "line",
+        "title": "Monthly orders",
+        "width": 400
+      },
+      "height": 364,
+      "note": "line: monthly values on a time axis",
+      "params": {},
+      "problems": [],
+      "source": "reference",
+      "valid": true,
+      "width": 448
+    },
+    {
+      "chart": {
+        "data": {
+          "values": [
+            {
+              "day": "2026-03-01",
+              "site": "Madrid",
+              "visits": 121
+            },
+            {
+              "day": "2026-03-02",
+              "site": "Madrid",
+              "visits": 117
+            },
+            {
+              "day": "2026-03-03",
+              "site": "Madrid",
+              "visits": 113
+            },
+            {
+              "day": "2026-03-04",
+              "site": "Madrid",
+              "visits": 109
+            },
+            {
+              "day": "2026-03-05",
+              "site": "Madrid",
+              "visits": 105
+            },
+            {
+              "day": "2026-03-06",
+              "site": "Madrid",
+              "visits": 101
+            },
+            {
+              "day": "2026-03-07",
+              "site": "Madrid",
+              "visits": 138
+            },
+            {
+              "day": "2026-03-08",
+              "site": "Madrid",
+              "visits": 134
+            },
+            {
+              "day": "2026-03-09",
+              "site": "Madrid",
+              "visits": 130
+            },
+            {
+              "day": "2026-03-10",
+              "site": "Madrid",
+              "visits": 126
+            },
+            {
+              "day": "2026-03-01",
+              "site": "Shanghai",
+              "visits": 142
+            },
+            {
+              "day": "2026-03-02",
+              "site": "Shanghai",
+              "visits": 179
+            },
+            {
+              "day": "2026-03-03",
+              "site": "Shanghai",
+              "visits": 175
+            },
+            {
+              "day": "2026-03-04",
+              "site": "Shanghai",
+              "visits": 171
+            },
+            {
+              "day": "2026-03-05",
+              "site": "Shanghai",
+              "visits": 167
+            },
+            {
+              "day": "2026-03-06",
+              "site": "Shanghai",
+              "visits": 163
+            },
+            {
+              "day": "2026-03-07",
+              "site": "Shanghai",
+              "visits": 159
+            },
+            {
+              "day": "2026-03-08",
+              "site": "Shanghai",
+              "visits": 155
+            },
+            {
+              "day": "2026-03-09",
+              "site": "Shanghai",
+              "visits": 151
+            },
+            {
+              "day": "2026-03-10",
+              "site": "Shanghai",
+              "visits": 147
+            }
+          ]
+        },
+        "encoding": {
+          "color": {
+            "field": "site",
+            "type": "nominal"
+          },
+          "x": {
+            "field": "day",
+            "type": "temporal"
+          },
+          "y": {
+            "field": "visits",
+            "scale": {
+              "zero": false
+            },
+            "type": "quantitative"
+          }
+        },
+        "mark": {
+          "point": true,
+          "type": "line"
+        },
+        "title": "Daily visits"
+      },
+      "height": 364,
+      "note": "line: two series by color, with points",
+      "params": {},
+      "problems": [],
+      "source": "reference",
+      "valid": true,
+      "width": 430
+    },
+    {
+      "chart": {
+        "data": {
+          "values": [
+            {
+              "day": "2026-03-01",
+              "site": "Madrid",
+              "visits": 121
+            },
+            {
+              "day": "2026-03-02",
+              "site": "Madrid",
+              "visits": 117
+            },
+            {
+              "day": "2026-03-03",
+              "site": "Madrid",
+              "visits": 113
+            },
+            {
+              "day": "2026-03-04",
+              "site": "Madrid",
+              "visits": 109
+            },
+            {
+              "day": "2026-03-05",
+              "site": "Madrid",
+              "visits": 105
+            },
+            {
+              "day": "2026-03-06",
+              "site": "Madrid",
+              "visits": 101
+            },
+            {
+              "day": "2026-03-07",
+              "site": "Madrid",
+              "visits": 138
+            },
+            {
+              "day": "2026-03-08",
+              "site": "Madrid",
+              "visits": 134
+            },
+            {
+              "day": "2026-03-09",
+              "site": "Madrid",
+              "visits": 130
+            },
+            {
+              "day": "2026-03-10",
+              "site": "Madrid",
+              "visits": 126
+            },
+            {
+              "day": "2026-03-01",
+              "site": "Shanghai",
+              "visits": 142
+            },
+            {
+              "day": "2026-03-02",
+              "site": "Shanghai",
+              "visits": 179
+            },
+            {
+              "day": "2026-03-03",
+              "site": "Shanghai",
+              "visits": 175
+            },
+            {
+              "day": "2026-03-04",
+              "site": "Shanghai",
+              "visits": 171
+            },
+            {
+              "day": "2026-03-05",
+              "site": "Shanghai",
+              "visits": 167
+            },
+            {
+              "day": "2026-03-06",
+              "site": "Shanghai",
+              "visits": 163
+            },
+            {
+              "day": "2026-03-07",
+              "site": "Shanghai",
+              "visits": 159
+            },
+            {
+              "day": "2026-03-08",
+              "site": "Shanghai",
+              "visits": 155
+            },
+            {
+              "day": "2026-03-09",
+              "site": "Shanghai",
+              "visits": 151
+            },
+            {
+              "day": "2026-03-10",
+              "site": "Shanghai",
+              "visits": 147
+            }
+          ]
+        },
+        "encoding": {
+          "color": {
+            "field": "site",
+            "type": "nominal"
+          },
+          "x": {
+            "field": "day",
+            "type": "temporal"
+          },
+          "y": {
+            "field": "visits",
+            "type": "quantitative"
+          }
+        },
+        "mark": "area",
+        "title": "Daily visits"
+      },
+      "height": 364,
+      "note": "area: stacked areas",
+      "params": {},
+      "problems": [],
+      "source": "reference",
+      "valid": true,
+      "width": 426
+    },
+    {
+      "chart": {
+        "data": {
+          "values": [
+            {
+              "group": "A",
+              "size": 10,
+              "x": 1.0,
+              "y": -2.0
+            },
+            {
+              "group": "B",
+              "size": 20,
+              "x": 1.37,
+              "y": 5.3
+            },
+            {
+              "group": "C",
+              "size": 30,
+              "x": 1.74,
+              "y": 1.6
+            },
+            {
+              "group": "A",
+              "size": 40,
+              "x": 2.11,
+              "y": 8.9
+            },
+            {
+              "group": "B",
+              "size": 50,
+              "x": 2.48,
+              "y": 5.2
+            },
+            {
+              "group": "C",
+              "size": 10,
+              "x": 2.85,
+              "y": 1.5
+            },
+            {
+              "group": "A",
+              "size": 20,
+              "x": 3.22,
+              "y": 8.8
+            },
+            {
+              "group": "B",
+              "size": 30,
+              "x": 3.59,
+              "y": 5.1
+            },
+            {
+              "group": "C",
+              "size": 40,
+              "x": 3.96,
+              "y": 1.4
+            },
+            {
+              "group": "A",
+              "size": 50,
+              "x": 4.33,
+              "y": 8.7
+            },
+            {
+              "group": "B",
+              "size": 10,
+              "x": 4.7,
+              "y": 5.0
+            },
+            {
+              "group": "C",
+              "size": 20,
+              "x": 5.07,
+              "y": 1.3
+            },
+            {
+              "group": "A",
+              "size": 30,
+              "x": 5.44,
+              "y": 8.6
+            },
+            {
+              "group": "B",
+              "size": 40,
+              "x": 5.81,
+              "y": 4.9
+            },
+            {
+              "group": "C",
+              "size": 50,
+              "x": 6.18,
+              "y": 1.2
+            },
+            {
+              "group": "A",
+              "size": 10,
+              "x": 6.55,
+              "y": 8.5
+            },
+            {
+              "group": "B",
+              "size": 20,
+              "x": 6.92,
+              "y": 4.8
+            },
+            {
+              "group": "C",
+              "size": 30,
+              "x": 7.29,
+              "y": 1.1
+            },
+            {
+              "group": "A",
+              "size": 40,
+              "x": 7.66,
+              "y": 8.4
+            },
+            {
+              "group": "B",
+              "size": 50,
+              "x": 8.03,
+              "y": 4.7
+            },
+            {
+              "group": "C",
+              "size": 10,
+              "x": 8.4,
+              "y": 1.0
+            },
+            {
+              "group": "A",
+              "size": 20,
+              "x": 8.77,
+              "y": 8.3
+            },
+            {
+              "group": "B",
+              "size": 30,
+              "x": 9.14,
+              "y": 4.6
+            },
+            {
+              "group": "C",
+              "size": 40,
+              "x": 9.51,
+              "y": 0.9
+            },
+            {
+              "group": "A",
+              "size": 50,
+              "x": 9.88,
+              "y": 8.2
+            },
+            {
+              "group": "B",
+              "size": 10,
+              "x": 1.25,
+              "y": 4.5
+            },
+            {
+              "group": "C",
+              "size": 20,
+              "x": 1.62,
+              "y": 0.8
+            },
+            {
+              "group": "A",
+              "size": 30,
+              "x": 1.99,
+              "y": 8.1
+            },
+            {
+              "group": "B",
+              "size": 40,
+              "x": 2.36,
+              "y": 4.4
+            },
+            {
+              "group": "C",
+              "size": 50,
+              "x": 2.73,
+              "y": 0.7
+            }
+          ]
+        },
+        "encoding": {
+          "color": {
+            "field": "group",
+            "type": "nominal"
+          },
+          "size": {
+            "field": "size",
+            "type": "quantitative"
+          },
+          "x": {
+            "field": "x",
+            "type": "quantitative"
+          },
+          "y": {
+            "field": "y",
+            "type": "quantitative"
+          }
+        },
+        "mark": "point",
+        "title": "Measurements"
+      },
+      "height": 369,
+      "note": "scatter: points colored by group, sized by a field",
+      "params": {},
+      "problems": [],
+      "source": "reference",
+      "valid": true,
+      "width": 399
+    },
+    {
+      "chart": {
+        "data": {
+          "values": [
+            {
+              "group": "A",
+              "size": 10,
+              "x": 1.0,
+              "y": -2.0
+            },
+            {
+              "group": "B",
+              "size": 20,
+              "x": 1.37,
+              "y": 5.3
+            },
+            {
+              "group": "C",
+              "size": 30,
+              "x": 1.74,
+              "y": 1.6
+            },
+            {
+              "group": "A",
+              "size": 40,
+              "x": 2.11,
+              "y": 8.9
+            },
+            {
+              "group": "B",
+              "size": 50,
+              "x": 2.48,
+              "y": 5.2
+            },
+            {
+              "group": "C",
+              "size": 10,
+              "x": 2.85,
+              "y": 1.5
+            },
+            {
+              "group": "A",
+              "size": 20,
+              "x": 3.22,
+              "y": 8.8
+            },
+            {
+              "group": "B",
+              "size": 30,
+              "x": 3.59,
+              "y": 5.1
+            },
+            {
+              "group": "C",
+              "size": 40,
+              "x": 3.96,
+              "y": 1.4
+            },
+            {
+              "group": "A",
+              "size": 50,
+              "x": 4.33,
+              "y": 8.7
+            },
+            {
+              "group": "B",
+              "size": 10,
+              "x": 4.7,
+              "y": 5.0
+            },
+            {
+              "group": "C",
+              "size": 20,
+              "x": 5.07,
+              "y": 1.3
+            },
+            {
+              "group": "A",
+              "size": 30,
+              "x": 5.44,
+              "y": 8.6
+            },
+            {
+              "group": "B",
+              "size": 40,
+              "x": 5.81,
+              "y": 4.9
+            },
+            {
+              "group": "C",
+              "size": 50,
+              "x": 6.18,
+              "y": 1.2
+            },
+            {
+              "group": "A",
+              "size": 10,
+              "x": 6.55,
+              "y": 8.5
+            },
+            {
+              "group": "B",
+              "size": 20,
+              "x": 6.92,
+              "y": 4.8
+            },
+            {
+              "group": "C",
+              "size": 30,
+              "x": 7.29,
+              "y": 1.1
+            },
+            {
+              "group": "A",
+              "size": 40,
+              "x": 7.66,
+              "y": 8.4
+            },
+            {
+              "group": "B",
+              "size": 50,
+              "x": 8.03,
+              "y": 4.7
+            },
+            {
+              "group": "C",
+              "size": 10,
+              "x": 8.4,
+              "y": 1.0
+            },
+            {
+              "group": "A",
+              "size": 20,
+              "x": 8.77,
+              "y": 8.3
+            },
+            {
+              "group": "B",
+              "size": 30,
+              "x": 9.14,
+              "y": 4.6
+            },
+            {
+              "group": "C",
+              "size": 40,
+              "x": 9.51,
+              "y": 0.9
+            },
+            {
+              "group": "A",
+              "size": 50,
+              "x": 9.88,
+              "y": 8.2
+            },
+            {
+              "group": "B",
+              "size": 10,
+              "x": 1.25,
+              "y": 4.5
+            },
+            {
+              "group": "C",
+              "size": 20,
+              "x": 1.62,
+              "y": 0.8
+            },
+            {
+              "group": "A",
+              "size": 30,
+              "x": 1.99,
+              "y": 8.1
+            },
+            {
+              "group": "B",
+              "size": 40,
+              "x": 2.36,
+              "y": 4.4
+            },
+            {
+              "group": "C",
+              "size": 50,
+              "x": 2.73,
+              "y": 0.7
+            }
+          ]
+        },
+        "encoding": {
+          "shape": {
+            "field": "group",
+            "type": "nominal"
+          },
+          "x": {
+            "field": "x",
+            "type": "quantitative"
+          },
+          "y": {
+            "field": "y",
+            "type": "quantitative"
+          }
+        },
+        "mark": {
+          "filled": true,
+          "type": "point"
+        },
+        "title": "Measurements"
+      },
+      "height": 364,
+      "note": "scatter: filled circles with shapes by group",
+      "params": {},
+      "problems": [],
+      "source": "reference",
+      "valid": true,
+      "width": 394
+    },
+    {
+      "chart": {
+        "data": {
+          "values": [
+            {
+              "channel": "Web",
+              "share": 45
+            },
+            {
+              "channel": "Store",
+              "share": 30
+            },
+            {
+              "channel": "Phone",
+              "share": 15
+            },
+            {
+              "channel": "Partner",
+              "share": 10
+            }
+          ]
+        },
+        "encoding": {
+          "color": {
+            "field": "channel",
+            "type": "nominal"
+          },
+          "theta": {
+            "field": "share",
+            "type": "quantitative"
+          }
+        },
+        "mark": "arc",
+        "title": "Orders by channel"
+      },
+      "height": 327,
+      "note": "pie: arc by theta with a legend",
+      "params": {},
+      "problems": [],
+      "source": "reference",
+      "valid": true,
+      "width": 377
+    },
+    {
+      "chart": {
+        "data": {
+          "values": [
+            {
+              "channel": "Web",
+              "share": 45
+            },
+            {
+              "channel": "Store",
+              "share": 30
+            },
+            {
+              "channel": "Phone",
+              "share": 15
+            },
+            {
+              "channel": "Partner",
+              "share": 10
+            }
+          ]
+        },
+        "encoding": {
+          "color": {
+            "field": "channel",
+            "legend": null,
+            "type": "nominal"
+          },
+          "theta": {
+            "field": "share",
+            "stack": true,
+            "type": "quantitative"
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "innerRadius": 50,
+              "outerRadius": 110,
+              "type": "arc"
+            }
+          },
+          {
+            "encoding": {
+              "text": {
+                "field": "channel",
+                "type": "nominal"
+              }
+            },
+            "mark": {
+              "radius": 130,
+              "type": "text"
+            }
+          }
+        ],
+        "title": "Orders by channel"
+      },
+      "height": 327,
+      "note": "pie: donut with value labels in a layer",
+      "params": {},
+      "problems": [],
+      "source": "reference",
+      "valid": true,
+      "width": 310
+    },
+    {
+      "chart": {
+        "data": {
+          "values": [
+            {
+              "hour": 8,
+              "load": 6,
+              "weekday": "Mon"
+            },
+            {
+              "hour": 9,
+              "load": 13,
+              "weekday": "Mon"
+            },
+            {
+              "hour": 10,
+              "load": 20,
+              "weekday": "Mon"
+            },
+            {
+              "hour": 11,
+              "load": 27,
+              "weekday": "Mon"
+            },
+            {
+              "hour": 12,
+              "load": 34,
+              "weekday": "Mon"
+            },
+            {
+              "hour": 13,
+              "load": 41,
+              "weekday": "Mon"
+            },
+            {
+              "hour": 14,
+              "load": 48,
+              "weekday": "Mon"
+            },
+            {
+              "hour": 15,
+              "load": 5,
+              "weekday": "Mon"
+            },
+            {
+              "hour": 16,
+              "load": 12,
+              "weekday": "Mon"
+            },
+            {
+              "hour": 17,
+              "load": 19,
+              "weekday": "Mon"
+            },
+            {
+              "hour": 8,
+              "load": 19,
+              "weekday": "Tue"
+            },
+            {
+              "hour": 9,
+              "load": 26,
+              "weekday": "Tue"
+            },
+            {
+              "hour": 10,
+              "load": 33,
+              "weekday": "Tue"
+            },
+            {
+              "hour": 11,
+              "load": 40,
+              "weekday": "Tue"
+            },
+            {
+              "hour": 12,
+              "load": 47,
+              "weekday": "Tue"
+            },
+            {
+              "hour": 13,
+              "load": 4,
+              "weekday": "Tue"
+            },
+            {
+              "hour": 14,
+              "load": 11,
+              "weekday": "Tue"
+            },
+            {
+              "hour": 15,
+              "load": 18,
+              "weekday": "Tue"
+            },
+            {
+              "hour": 16,
+              "load": 25,
+              "weekday": "Tue"
+            },
+            {
+              "hour": 17,
+              "load": 32,
+              "weekday": "Tue"
+            },
+            {
+              "hour": 8,
+              "load": 32,
+              "weekday": "Wed"
+            },
+            {
+              "hour": 9,
+              "load": 39,
+              "weekday": "Wed"
+            },
+            {
+              "hour": 10,
+              "load": 46,
+              "weekday": "Wed"
+            },
+            {
+              "hour": 11,
+              "load": 3,
+              "weekday": "Wed"
+            },
+            {
+              "hour": 12,
+              "load": 10,
+              "weekday": "Wed"
+            },
+            {
+              "hour": 13,
+              "load": 17,
+              "weekday": "Wed"
+            },
+            {
+              "hour": 14,
+              "load": 24,
+              "weekday": "Wed"
+            },
+            {
+              "hour": 15,
+              "load": 31,
+              "weekday": "Wed"
+            },
+            {
+              "hour": 16,
+              "load": 38,
+              "weekday": "Wed"
+            },
+            {
+              "hour": 17,
+              "load": 45,
+              "weekday": "Wed"
+            },
+            {
+              "hour": 8,
+              "load": 45,
+              "weekday": "Thu"
+            },
+            {
+              "hour": 9,
+              "load": 2,
+              "weekday": "Thu"
+            },
+            {
+              "hour": 10,
+              "load": 9,
+              "weekday": "Thu"
+            },
+            {
+              "hour": 11,
+              "load": 16,
+              "weekday": "Thu"
+            },
+            {
+              "hour": 12,
+              "load": 23,
+              "weekday": "Thu"
+            },
+            {
+              "hour": 13,
+              "load": 30,
+              "weekday": "Thu"
+            },
+            {
+              "hour": 14,
+              "load": 37,
+              "weekday": "Thu"
+            },
+            {
+              "hour": 15,
+              "load": 44,
+              "weekday": "Thu"
+            },
+            {
+              "hour": 16,
+              "load": 1,
+              "weekday": "Thu"
+            },
+            {
+              "hour": 17,
+              "load": 8,
+              "weekday": "Thu"
+            },
+            {
+              "hour": 8,
+              "load": 8,
+              "weekday": "Fri"
+            },
+            {
+              "hour": 9,
+              "load": 15,
+              "weekday": "Fri"
+            },
+            {
+              "hour": 10,
+              "load": 22,
+              "weekday": "Fri"
+            },
+            {
+              "hour": 11,
+              "load": 29,
+              "weekday": "Fri"
+            },
+            {
+              "hour": 12,
+              "load": 36,
+              "weekday": "Fri"
+            },
+            {
+              "hour": 13,
+              "load": 43,
+              "weekday": "Fri"
+            },
+            {
+              "hour": 14,
+              "load": 0,
+              "weekday": "Fri"
+            },
+            {
+              "hour": 15,
+              "load": 7,
+              "weekday": "Fri"
+            },
+            {
+              "hour": 16,
+              "load": 14,
+              "weekday": "Fri"
+            },
+            {
+              "hour": 17,
+              "load": 21,
+              "weekday": "Fri"
+            }
+          ]
+        },
+        "encoding": {
+          "color": {
+            "field": "load",
+            "type": "quantitative"
+          },
+          "x": {
+            "field": "hour",
+            "type": "ordinal"
+          },
+          "y": {
+            "field": "weekday",
+            "sort": [
+              "Mon",
+              "Tue",
+              "Wed",
+              "Thu",
+              "Fri"
+            ],
+            "type": "nominal"
+          }
+        },
+        "mark": "rect",
+        "title": "Load by hour"
+      },
+      "height": 161,
+      "note": "heatmap: rect by two nominal fields, color by value",
+      "params": {},
+      "problems": [],
+      "source": "reference",
+      "valid": true,
+      "width": 301
+    },
+    {
+      "chart": {
+        "data": {
+          "values": [
+            {
+              "hour": 8,
+              "load": 6,
+              "weekday": "Mon"
+            },
+            {
+              "hour": 9,
+              "load": 13,
+              "weekday": "Mon"
+            },
+            {
+              "hour": 10,
+              "load": 20,
+              "weekday": "Mon"
+            },
+            {
+              "hour": 11,
+              "load": 27,
+              "weekday": "Mon"
+            },
+            {
+              "hour": 12,
+              "load": 34,
+              "weekday": "Mon"
+            },
+            {
+              "hour": 13,
+              "load": 41,
+              "weekday": "Mon"
+            },
+            {
+              "hour": 14,
+              "load": 48,
+              "weekday": "Mon"
+            },
+            {
+              "hour": 15,
+              "load": 5,
+              "weekday": "Mon"
+            },
+            {
+              "hour": 16,
+              "load": 12,
+              "weekday": "Mon"
+            },
+            {
+              "hour": 17,
+              "load": 19,
+              "weekday": "Mon"
+            },
+            {
+              "hour": 8,
+              "load": 19,
+              "weekday": "Tue"
+            },
+            {
+              "hour": 9,
+              "load": 26,
+              "weekday": "Tue"
+            },
+            {
+              "hour": 10,
+              "load": 33,
+              "weekday": "Tue"
+            },
+            {
+              "hour": 11,
+              "load": 40,
+              "weekday": "Tue"
+            },
+            {
+              "hour": 12,
+              "load": 47,
+              "weekday": "Tue"
+            },
+            {
+              "hour": 13,
+              "load": 4,
+              "weekday": "Tue"
+            },
+            {
+              "hour": 14,
+              "load": 11,
+              "weekday": "Tue"
+            },
+            {
+              "hour": 15,
+              "load": 18,
+              "weekday": "Tue"
+            },
+            {
+              "hour": 16,
+              "load": 25,
+              "weekday": "Tue"
+            },
+            {
+              "hour": 17,
+              "load": 32,
+              "weekday": "Tue"
+            }
+          ]
+        },
+        "encoding": {
+          "x": {
+            "field": "hour",
+            "type": "ordinal"
+          },
+          "y": {
+            "field": "weekday",
+            "type": "nominal"
+          }
+        },
+        "layer": [
+          {
+            "encoding": {
+              "color": {
+                "field": "load",
+                "scale": {
+                  "scheme": "blues"
+                },
+                "type": "quantitative"
+              }
+            },
+            "mark": "rect"
+          },
+          {
+            "encoding": {
+              "text": {
+                "field": "load",
+                "type": "quantitative"
+              }
+            },
+            "mark": "text"
+          }
+        ],
+        "title": "Load by hour"
+      },
+      "height": 110,
+      "note": "heatmap: with the value written in each cell",
+      "params": {},
+      "problems": [],
+      "source": "reference",
+      "valid": true,
+      "width": 300
+    },
+    {
+      "chart": {
+        "data": {
+          "values": [
+            {
+              "end": "2026-01-23",
+              "phase": "Plan",
+              "start": "2026-01-05",
+              "task": "Design"
+            },
+            {
+              "end": "2026-03-06",
+              "phase": "Do",
+              "start": "2026-01-19",
+              "task": "Build"
+            },
+            {
+              "end": "2026-03-20",
+              "phase": "Do",
+              "start": "2026-02-23",
+              "task": "Test"
+            },
+            {
+              "end": "2026-03-27",
+              "phase": "Ship",
+              "start": "2026-03-23",
+              "task": "Launch"
+            }
+          ]
+        },
+        "encoding": {
+          "x": {
+            "field": "start",
+            "type": "temporal"
+          },
+          "x2": {
+            "field": "end"
+          },
+          "y": {
+            "field": "task",
+            "sort": null,
+            "type": "nominal"
+          }
+        },
+        "mark": "bar",
+        "title": "Project plan",
+        "width": 400
+      },
+      "height": 139,
+      "note": "gantt: bars from start to end on a time axis",
+      "params": {},
+      "problems": [],
+      "source": "reference",
+      "valid": true,
+      "width": 465
+    },
+    {
+      "chart": {
+        "data": {
+          "values": [
+            {
+              "end": "2026-01-23",
+              "phase": "Plan",
+              "start": "2026-01-05",
+              "task": "Design"
+            },
+            {
+              "end": "2026-03-06",
+              "phase": "Do",
+              "start": "2026-01-19",
+              "task": "Build"
+            },
+            {
+              "end": "2026-03-20",
+              "phase": "Do",
+              "start": "2026-02-23",
+              "task": "Test"
+            },
+            {
+              "end": "2026-03-27",
+              "phase": "Ship",
+              "start": "2026-03-23",
+              "task": "Launch"
+            }
+          ]
+        },
+        "encoding": {
+          "color": {
+            "field": "phase",
+            "type": "nominal"
+          },
+          "x": {
+            "field": "start",
+            "title": "Date",
+            "type": "temporal"
+          },
+          "x2": {
+            "field": "end"
+          },
+          "y": {
+            "field": "task",
+            "sort": null,
+            "type": "nominal"
+          }
+        },
+        "mark": {
+          "cornerRadius": 3,
+          "type": "bar"
+        },
+        "title": "Project plan",
+        "width": 400
+      },
+      "height": 139,
+      "note": "gantt: colored by phase, rounded corners",
+      "params": {},
+      "problems": [],
+      "source": "reference",
+      "valid": true,
+      "width": 520
+    },
+    {
+      "chart": {
+        "data": {
+          "values": [
+            {
+              "地区": "华北",
+              "销售额": 28
+            },
+            {
+              "地区": "华南",
+              "销售额": 55
+            },
+            {
+              "地区": "西部地区",
+              "销售额": 43
+            }
+          ]
+        },
+        "encoding": {
+          "x": {
+            "axis": {
+              "labelAngle": 0
+            },
+            "field": "地区",
+            "type": "nominal"
+          },
+          "y": {
+            "field": "销售额",
+            "type": "quantitative"
+          }
+        },
+        "mark": "bar",
+        "title": "季度销售额"
+      },
+      "height": 364,
+      "note": "cjk: Chinese title, labels and axis titles",
+      "params": {},
+      "problems": [],
+      "source": "reference",
+      "valid": true,
+      "width": 114
+    },
+    {
+      "chart": {
+        "data": {
+          "values": [
+            {
+              "k": "東京",
+              "v": 4
+            },
+            {
+              "k": "서울",
+              "v": 6
+            },
+            {
+              "k": "大阪",
+              "v": 3
+            }
+          ]
+        },
+        "encoding": {
+          "color": {
+            "field": "k",
+            "title": "都市 / 도시",
+            "type": "nominal"
+          },
+          "theta": {
+            "field": "v",
+            "type": "quantitative"
+          }
+        },
+        "mark": "arc",
+        "title": "売上 / 매출"
+      },
+      "height": 327,
+      "note": "cjk: Japanese and Korean legend labels",
+      "params": {},
+      "problems": [],
+      "source": "reference",
+      "valid": true,
+      "width": 380
+    },
+    {
+      "chart": {
+        "config": {
+          "axis": {
+            "titleFontWeight": "normal"
+          },
+          "title": {
+            "fontWeight": "normal"
+          }
+        },
+        "data": {
+          "values": [
+            {
+              "r": "الشمال",
+              "v": 28
+            },
+            {
+              "r": "الجنوب",
+              "v": 55
+            },
+            {
+              "r": "الشرق",
+              "v": 43
+            }
+          ]
+        },
+        "encoding": {
+          "x": {
+            "field": "v",
+            "title": "المبيعات",
+            "type": "quantitative"
+          },
+          "y": {
+            "field": "r",
+            "title": "المنطقة",
+            "type": "nominal"
+          }
+        },
+        "mark": "bar",
+        "title": "المبيعات حسب المنطقة"
+      },
+      "height": 119,
+      "note": "rtl: Arabic labels and titles in the regular weight",
+      "params": {},
+      "problems": [],
+      "source": "reference",
+      "valid": true,
+      "width": 363
+    },
+    {
+      "chart": {
+        "data": {
+          "values": [
+            {
+              "r": "צפון",
+              "v": 28
+            },
+            {
+              "r": "דרום",
+              "v": 55
+            }
+          ]
+        },
+        "encoding": {
+          "x": {
+            "axis": {
+              "labelAngle": 0
+            },
+            "field": "r",
+            "type": "nominal"
+          },
+          "y": {
+            "field": "v",
+            "title": "סכום",
+            "type": "quantitative"
+          }
+        },
+        "mark": "bar",
+        "title": "מכירות 2026"
+      },
+      "height": 364,
+      "note": "rtl: Hebrew labels mixed with numbers",
+      "params": {},
+      "problems": [],
+      "source": "reference",
+      "valid": true,
+      "width": 101
+    },
+    {
+      "chart": {
+        "data": {
+          "values": [
+            {
+              "month": "2026-01-01",
+              "value": 3000
+            },
+            {
+              "month": "2026-02-01",
+              "value": 7000
+            },
+            {
+              "month": "2026-03-01",
+              "value": 5000
+            },
+            {
+              "month": "2026-04-01",
+              "value": 9000
+            },
+            {
+              "month": "2026-05-01",
+              "value": 12000
+            },
+            {
+              "month": "2026-06-01",
+              "value": 11000
+            },
+            {
+              "month": "2026-07-01",
+              "value": 15000
+            },
+            {
+              "month": "2026-08-01",
+              "value": 14000
+            },
+            {
+              "month": "2026-09-01",
+              "value": 10000
+            },
+            {
+              "month": "2026-10-01",
+              "value": 8000
+            },
+            {
+              "month": "2026-11-01",
+              "value": 6000
+            },
+            {
+              "month": "2026-12-01",
+              "value": 9000
+            }
+          ]
+        },
+        "encoding": {
+          "x": {
+            "field": "month",
+            "type": "temporal"
+          },
+          "y": {
+            "field": "value",
+            "type": "quantitative"
+          }
+        },
+        "mark": "line",
+        "title": "月度订单",
+        "width": 400
+      },
+      "height": 364,
+      "note": "locale: Chinese month names and number format",
+      "params": {
+        "locale": "zh-CN"
+      },
+      "problems": [],
+      "source": "reference",
+      "valid": true,
+      "width": 467
+    },
+    {
+      "chart": {
+        "data": {
+          "values": [
+            {
+              "m": "ene",
+              "v": 1234.5
+            },
+            {
+              "m": "feb",
+              "v": 2345.25
+            }
+          ]
+        },
+        "encoding": {
+          "x": {
+            "field": "m",
+            "sort": null,
+            "type": "nominal"
+          },
+          "y": {
+            "axis": {
+              "format": "$,.2f"
+            },
+            "field": "v",
+            "type": "quantitative"
+          }
+        },
+        "mark": "bar",
+        "title": "Ventas"
+      },
+      "height": 371,
+      "note": "locale: Spanish decimal comma and currency",
+      "params": {
+        "locale": "es-ES"
+      },
+      "problems": [],
+      "source": "reference",
+      "valid": true,
+      "width": 121
+    },
+    {
+      "chart": {
+        "data": {
+          "values": [
+            {
+              "t": "2026-03-01T08:00:00",
+              "v": 1
+            },
+            {
+              "t": "2026-03-01T12:30:00",
+              "v": 4
+            },
+            {
+              "t": "2026-03-01T18:00:00",
+              "v": 2
+            }
+          ]
+        },
+        "encoding": {
+          "x": {
+            "axis": {
+              "format": "%H:%M"
+            },
+            "field": "t",
+            "type": "temporal"
+          },
+          "y": {
+            "field": "v",
+            "type": "quantitative"
+          }
+        },
+        "mark": "line",
+        "title": "Readings",
+        "width": 300
+      },
+      "height": 364,
+      "note": "time: wall-clock times without a zone stay as written",
+      "params": {},
+      "problems": [],
+      "source": "reference",
+      "valid": true,
+      "width": 350
+    },
+    {
+      "chart": {
+        "data": {
+          "values": [
+            {
+              "t": "2026-03-01T08:00:00+08:00",
+              "v": 1
+            },
+            {
+              "t": "2026-03-01T12:30:00Z",
+              "v": 4
+            },
+            {
+              "t": "2026-03-01T18:00:00-05:00",
+              "v": 2
+            }
+          ]
+        },
+        "encoding": {
+          "x": {
+            "axis": {
+              "format": "%d %H:%M"
+            },
+            "field": "t",
+            "type": "temporal"
+          },
+          "y": {
+            "field": "v",
+            "type": "quantitative"
+          }
+        },
+        "mark": "point",
+        "title": "Readings",
+        "width": 300
+      },
+      "height": 366,
+      "note": "time: times with an offset are shown in UTC",
+      "params": {},
+      "problems": [],
+      "source": "reference",
+      "valid": true,
+      "width": 353
+    },
+    {
+      "chart": {
+        "data": {
+          "values": [
+            {
+              "day": "2026-03-01",
+              "site": "Madrid",
+              "visits": 121
+            },
+            {
+              "day": "2026-03-02",
+              "site": "Madrid",
+              "visits": 117
+            },
+            {
+              "day": "2026-03-03",
+              "site": "Madrid",
+              "visits": 113
+            },
+            {
+              "day": "2026-03-04",
+              "site": "Madrid",
+              "visits": 109
+            },
+            {
+              "day": "2026-03-05",
+              "site": "Madrid",
+              "visits": 105
+            },
+            {
+              "day": "2026-03-06",
+              "site": "Madrid",
+              "visits": 101
+            },
+            {
+              "day": "2026-03-07",
+              "site": "Madrid",
+              "visits": 138
+            },
+            {
+              "day": "2026-03-08",
+              "site": "Madrid",
+              "visits": 134
+            },
+            {
+              "day": "2026-03-09",
+              "site": "Madrid",
+              "visits": 130
+            },
+            {
+              "day": "2026-03-10",
+              "site": "Madrid",
+              "visits": 126
+            },
+            {
+              "day": "2026-03-01",
+              "site": "Shanghai",
+              "visits": 142
+            },
+            {
+              "day": "2026-03-02",
+              "site": "Shanghai",
+              "visits": 179
+            },
+            {
+              "day": "2026-03-03",
+              "site": "Shanghai",
+              "visits": 175
+            },
+            {
+              "day": "2026-03-04",
+              "site": "Shanghai",
+              "visits": 171
+            },
+            {
+              "day": "2026-03-05",
+              "site": "Shanghai",
+              "visits": 167
+            },
+            {
+              "day": "2026-03-06",
+              "site": "Shanghai",
+              "visits": 163
+            },
+            {
+              "day": "2026-03-07",
+              "site": "Shanghai",
+              "visits": 159
+            },
+            {
+              "day": "2026-03-08",
+              "site": "Shanghai",
+              "visits": 155
+            },
+            {
+              "day": "2026-03-09",
+              "site": "Shanghai",
+              "visits": 151
+            },
+            {
+              "day": "2026-03-10",
+              "site": "Shanghai",
+              "visits": 147
+            }
+          ]
+        },
+        "facet": {
+          "columns": 2,
+          "field": "site",
+          "type": "nominal"
+        },
+        "spec": {
+          "encoding": {
+            "x": {
+              "field": "day",
+              "type": "temporal"
+            },
+            "y": {
+              "field": "visits",
+              "type": "quantitative"
+            }
+          },
+          "height": 120,
+          "mark": "line",
+          "width": 200
+        },
+        "title": "Daily visits by site"
+      },
+      "height": 225,
+      "note": "facet: small multiples in columns",
+      "params": {},
+      "problems": [],
+      "source": "reference",
+      "valid": true,
+      "width": 489
+    },
+    {
+      "chart": {
+        "data": {
+          "values": [
+            {
+              "region": "North",
+              "sales": 28
+            },
+            {
+              "region": "South",
+              "sales": 55
+            },
+            {
+              "region": "East",
+              "sales": 43
+            },
+            {
+              "region": "West",
+              "sales": 91
+            }
+          ]
+        },
+        "encoding": {
+          "x": {
+            "field": "region",
+            "type": "nominal"
+          },
+          "y": {
+            "field": "sales",
+            "type": "quantitative"
+          }
+        },
+        "mark": "bar",
+        "title": "Sales by region"
+      },
+      "height": 762,
+      "note": "png: bar at scale 2",
+      "params": {
+        "format": "png",
+        "scale": 2
+      },
+      "problems": [],
+      "source": "reference",
+      "valid": true,
+      "width": 276
+    },
+    {
+      "chart": {
+        "data": {
+          "values": [
+            {
+              "hour": 8,
+              "load": 6,
+              "weekday": "Mon"
+            },
+            {
+              "hour": 9,
+              "load": 13,
+              "weekday": "Mon"
+            },
+            {
+              "hour": 10,
+              "load": 20,
+              "weekday": "Mon"
+            },
+            {
+              "hour": 11,
+              "load": 27,
+              "weekday": "Mon"
+            },
+            {
+              "hour": 12,
+              "load": 34,
+              "weekday": "Mon"
+            },
+            {
+              "hour": 13,
+              "load": 41,
+              "weekday": "Mon"
+            },
+            {
+              "hour": 14,
+              "load": 48,
+              "weekday": "Mon"
+            },
+            {
+              "hour": 15,
+              "load": 5,
+              "weekday": "Mon"
+            },
+            {
+              "hour": 16,
+              "load": 12,
+              "weekday": "Mon"
+            },
+            {
+              "hour": 17,
+              "load": 19,
+              "weekday": "Mon"
+            },
+            {
+              "hour": 8,
+              "load": 19,
+              "weekday": "Tue"
+            },
+            {
+              "hour": 9,
+              "load": 26,
+              "weekday": "Tue"
+            },
+            {
+              "hour": 10,
+              "load": 33,
+              "weekday": "Tue"
+            },
+            {
+              "hour": 11,
+              "load": 40,
+              "weekday": "Tue"
+            },
+            {
+              "hour": 12,
+              "load": 47,
+              "weekday": "Tue"
+            },
+            {
+              "hour": 13,
+              "load": 4,
+              "weekday": "Tue"
+            },
+            {
+              "hour": 14,
+              "load": 11,
+              "weekday": "Tue"
+            },
+            {
+              "hour": 15,
+              "load": 18,
+              "weekday": "Tue"
+            },
+            {
+              "hour": 16,
+              "load": 25,
+              "weekday": "Tue"
+            },
+            {
+              "hour": 17,
+              "load": 32,
+              "weekday": "Tue"
+            },
+            {
+              "hour": 8,
+              "load": 32,
+              "weekday": "Wed"
+            },
+            {
+              "hour": 9,
+              "load": 39,
+              "weekday": "Wed"
+            },
+            {
+              "hour": 10,
+              "load": 46,
+              "weekday": "Wed"
+            },
+            {
+              "hour": 11,
+              "load": 3,
+              "weekday": "Wed"
+            },
+            {
+              "hour": 12,
+              "load": 10,
+              "weekday": "Wed"
+            },
+            {
+              "hour": 13,
+              "load": 17,
+              "weekday": "Wed"
+            },
+            {
+              "hour": 14,
+              "load": 24,
+              "weekday": "Wed"
+            },
+            {
+              "hour": 15,
+              "load": 31,
+              "weekday": "Wed"
+            },
+            {
+              "hour": 16,
+              "load": 38,
+              "weekday": "Wed"
+            },
+            {
+              "hour": 17,
+              "load": 45,
+              "weekday": "Wed"
+            },
+            {
+              "hour": 8,
+              "load": 45,
+              "weekday": "Thu"
+            },
+            {
+              "hour": 9,
+              "load": 2,
+              "weekday": "Thu"
+            },
+            {
+              "hour": 10,
+              "load": 9,
+              "weekday": "Thu"
+            },
+            {
+              "hour": 11,
+              "load": 16,
+              "weekday": "Thu"
+            },
+            {
+              "hour": 12,
+              "load": 23,
+              "weekday": "Thu"
+            },
+            {
+              "hour": 13,
+              "load": 30,
+              "weekday": "Thu"
+            },
+            {
+              "hour": 14,
+              "load": 37,
+              "weekday": "Thu"
+            },
+            {
+              "hour": 15,
+              "load": 44,
+              "weekday": "Thu"
+            },
+            {
+              "hour": 16,
+              "load": 1,
+              "weekday": "Thu"
+            },
+            {
+              "hour": 17,
+              "load": 8,
+              "weekday": "Thu"
+            },
+            {
+              "hour": 8,
+              "load": 8,
+              "weekday": "Fri"
+            },
+            {
+              "hour": 9,
+              "load": 15,
+              "weekday": "Fri"
+            },
+            {
+              "hour": 10,
+              "load": 22,
+              "weekday": "Fri"
+            },
+            {
+              "hour": 11,
+              "load": 29,
+              "weekday": "Fri"
+            },
+            {
+              "hour": 12,
+              "load": 36,
+              "weekday": "Fri"
+            },
+            {
+              "hour": 13,
+              "load": 43,
+              "weekday": "Fri"
+            },
+            {
+              "hour": 14,
+              "load": 0,
+              "weekday": "Fri"
+            },
+            {
+              "hour": 15,
+              "load": 7,
+              "weekday": "Fri"
+            },
+            {
+              "hour": 16,
+              "load": 14,
+              "weekday": "Fri"
+            },
+            {
+              "hour": 17,
+              "load": 21,
+              "weekday": "Fri"
+            }
+          ]
+        },
+        "encoding": {
+          "color": {
+            "field": "load",
+            "type": "quantitative"
+          },
+          "x": {
+            "field": "hour",
+            "type": "ordinal"
+          },
+          "y": {
+            "field": "weekday",
+            "type": "nominal"
+          }
+        },
+        "mark": "rect",
+        "title": "Load by hour"
+      },
+      "height": 161,
+      "note": "png: heatmap at scale 1",
+      "params": {
+        "format": "png"
+      },
+      "problems": [],
+      "source": "reference",
+      "valid": true,
+      "width": 301
+    },
+    {
+      "chart": {
+        "background": "#f8f8f0",
+        "config": {
+          "axis": {
+            "labelFont": "monospace"
+          },
+          "font": "serif"
+        },
+        "data": {
+          "values": [
+            {
+              "region": "North",
+              "sales": 28
+            },
+            {
+              "region": "South",
+              "sales": 55
+            },
+            {
+              "region": "East",
+              "sales": 43
+            },
+            {
+              "region": "West",
+              "sales": 91
+            }
+          ]
+        },
+        "encoding": {
+          "x": {
+            "field": "region",
+            "type": "nominal"
+          },
+          "y": {
+            "field": "sales",
+            "type": "quantitative"
+          }
+        },
+        "mark": "bar",
+        "title": "Sales by region"
+      },
+      "height": 385,
+      "note": "config: serif and monospace fonts, a background",
+      "params": {},
+      "problems": [],
+      "source": "reference",
+      "valid": true,
+      "width": 133
+    },
+    {
+      "chart": {
+        "data": {
+          "values": [
+            {
+              "a": "A",
+              "b": 28
+            },
+            {
+              "a": "B",
+              "b": 55
+            }
+          ]
+        },
+        "encoding": {
+          "x": {
+            "field": "a",
+            "type": "nominal"
+          },
+          "y": {
+            "field": "b",
+            "type": "quantitative"
+          }
+        },
+        "mark": "bar",
+        "transform": [
+          {
+            "as": "c",
+            "calculate": "datum.b * 2"
+          }
+        ]
+      },
+      "note": "expression: a calculate transform",
+      "params": {},
+      "problems": [
+        {
+          "path": "/transform/0/calculate",
+          "problem": "expression"
+        }
+      ],
+      "source": "https://vega.github.io/vega-lite/docs/calculate.html",
+      "valid": false
+    },
+    {
+      "chart": {
+        "data": {
+          "values": [
+            {
+              "a": "A",
+              "b": 28
+            },
+            {
+              "a": "B",
+              "b": 55
+            }
+          ]
+        },
+        "encoding": {
+          "x": {
+            "field": "a",
+            "type": "nominal"
+          },
+          "y": {
+            "field": "b",
+            "type": "quantitative"
+          }
+        },
+        "mark": "bar",
+        "transform": [
+          {
+            "filter": "datum.b > 30"
+          }
+        ]
+      },
+      "note": "expression: a filter transform with an expression string",
+      "params": {},
+      "problems": [
+        {
+          "path": "/transform/0/filter",
+          "problem": "expression"
+        }
+      ],
+      "source": "https://vega.github.io/vega-lite/docs/filter.html#filter-expression",
+      "valid": false
+    },
+    {
+      "chart": {
+        "data": {
+          "values": [
+            {
+              "a": "A",
+              "b": 28
+            },
+            {
+              "a": "B",
+              "b": 55
+            }
+          ]
+        },
+        "encoding": {
+          "x": {
+            "field": "a",
+            "type": "nominal"
+          },
+          "y": {
+            "field": "b",
+            "type": "quantitative"
+          }
+        },
+        "mark": "bar",
+        "transform": [
+          {
+            "filter": {
+              "and": [
+                {
+                  "field": "b",
+                  "gt": 1
+                },
+                "datum.b < 50"
+              ]
+            }
+          }
+        ]
+      },
+      "note": "expression: an expression string inside a predicate composition",
+      "params": {},
+      "problems": [
+        {
+          "path": "/transform/0/filter",
+          "problem": "expression"
+        }
+      ],
+      "source": "https://vega.github.io/vega-lite/docs/predicate.html#composition",
+      "valid": false
+    },
+    {
+      "chart": {
+        "data": {
+          "values": [
+            {
+              "a": "A",
+              "b": 28
+            },
+            {
+              "a": "B",
+              "b": 55
+            }
+          ]
+        },
+        "encoding": {
+          "color": {
+            "condition": {
+              "test": "datum.b > 30",
+              "value": "red"
+            },
+            "value": "grey"
+          },
+          "x": {
+            "field": "a",
+            "type": "nominal"
+          },
+          "y": {
+            "field": "b",
+            "type": "quantitative"
+          }
+        },
+        "mark": "bar"
+      },
+      "note": "expression: a condition test string",
+      "params": {},
+      "problems": [
+        {
+          "path": "/encoding/color/condition/test",
+          "problem": "expression"
+        }
+      ],
+      "source": "https://vega.github.io/vega-lite/docs/condition.html",
+      "valid": false
+    },
+    {
+      "chart": {
+        "data": {
+          "values": [
+            {
+              "a": "A",
+              "b": 28
+            },
+            {
+              "a": "B",
+              "b": 55
+            }
+          ]
+        },
+        "encoding": {
+          "x": {
+            "axis": {
+              "labelExpr": "upper(datum.label)"
+            },
+            "field": "a",
+            "type": "nominal"
+          },
+          "y": {
+            "field": "b",
+            "type": "quantitative"
+          }
+        },
+        "mark": "bar"
+      },
+      "note": "expression: labelExpr of an axis",
+      "params": {},
+      "problems": [
+        {
+          "path": "/encoding/x/axis/labelExpr",
+          "problem": "expression"
+        }
+      ],
+      "source": "https://vega.github.io/vega-lite/docs/axis.html#labels",
+      "valid": false
+    },
+    {
+      "chart": {
+        "data": {
+          "values": [
+            {
+              "a": "A",
+              "b": 28
+            },
+            {
+              "a": "B",
+              "b": 55
+            }
+          ]
+        },
+        "encoding": {
+          "x": {
+            "field": "a",
+            "type": "nominal"
+          },
+          "y": {
+            "field": "b",
+            "type": "quantitative"
+          }
+        },
+        "mark": {
+          "opacity": {
+            "expr": "0.5"
+          },
+          "type": "bar"
+        }
+      },
+      "note": "expression: an expr reference as a mark property",
+      "params": {},
+      "problems": [
+        {
+          "path": "/mark/opacity/expr",
+          "problem": "expression"
+        }
+      ],
+      "source": "https://vega.github.io/vega-lite/docs/parameter.html#expr",
+      "valid": false
+    },
+    {
+      "chart": {
+        "data": {
+          "values": [
+            {
+              "a": "A",
+              "b": 28
+            },
+            {
+              "a": "B",
+              "b": 55
+            }
+          ]
+        },
+        "encoding": {
+          "x": {
+            "field": "a",
+            "type": "nominal"
+          },
+          "y": {
+            "field": "b",
+            "type": "quantitative"
+          }
+        },
+        "mark": "bar",
+        "params": [
+          {
+            "expr": "2 * 3",
+            "name": "k"
+          }
+        ]
+      },
+      "note": "expression: a parameter defined by an expression",
+      "params": {},
+      "problems": [
+        {
+          "path": "/params/0/expr",
+          "problem": "expression"
+        }
+      ],
+      "source": "https://vega.github.io/vega-lite/docs/parameter.html",
+      "valid": false
+    },
+    {
+      "chart": {
+        "data": {
+          "url": "https://example.com/data.json"
+        },
+        "encoding": {
+          "x": {
+            "field": "a",
+            "type": "nominal"
+          },
+          "y": {
+            "field": "b",
+            "type": "quantitative"
+          }
+        },
+        "mark": "bar"
+      },
+      "note": "remote: data from a URL",
+      "params": {},
+      "problems": [
+        {
+          "path": "/data/url",
+          "problem": "remote"
+        }
+      ],
+      "source": "https://vega.github.io/vega-lite/docs/data.html#url",
+      "valid": false
+    },
+    {
+      "chart": {
+        "data": {
+          "values": [
+            {
+              "a": "A",
+              "b": 28
+            },
+            {
+              "a": "B",
+              "b": 55
+            }
+          ]
+        },
+        "encoding": {
+          "url": {
+            "field": "a"
+          },
+          "x": {
+            "field": "a",
+            "type": "nominal"
+          },
+          "y": {
+            "field": "b",
+            "type": "quantitative"
+          }
+        },
+        "mark": "image"
+      },
+      "note": "remote: an image mark",
+      "params": {},
+      "problems": [
+        {
+          "path": "/encoding/url",
+          "problem": "remote"
+        },
+        {
+          "path": "/mark",
+          "problem": "remote"
+        }
+      ],
+      "source": "https://vega.github.io/vega-lite/docs/image.html",
+      "valid": false
+    },
+    {
+      "chart": {
+        "data": {
+          "values": [
+            {
+              "a": "A",
+              "b": 28
+            },
+            {
+              "a": "B",
+              "b": 55
+            }
+          ]
+        },
+        "encoding": {
+          "href": {
+            "field": "a"
+          },
+          "x": {
+            "field": "a",
+            "type": "nominal"
+          },
+          "y": {
+            "field": "b",
+            "type": "quantitative"
+          }
+        },
+        "mark": "bar"
+      },
+      "note": "unsupported: a link channel",
+      "params": {},
+      "problems": [
+        {
+          "path": "/encoding/href",
+          "problem": "unsupported"
+        }
+      ],
+      "source": "https://vega.github.io/vega-lite/docs/encoding.html#href",
+      "valid": false
+    },
+    {
+      "chart": {
+        "data": {
+          "values": [
+            {
+              "a": "A",
+              "b": 28
+            },
+            {
+              "a": "B",
+              "b": 55
+            }
+          ]
+        },
+        "encoding": {
+          "x": {
+            "field": "a",
+            "type": "nominal"
+          },
+          "y": {
+            "axis": {
+              "format": "x",
+              "formatType": "myFormat"
+            },
+            "field": "b",
+            "type": "quantitative"
+          }
+        },
+        "mark": "bar"
+      },
+      "note": "unsupported: a custom format type",
+      "params": {},
+      "problems": [
+        {
+          "path": "/encoding/y/axis/formatType",
+          "problem": "unsupported"
+        }
+      ],
+      "source": "https://vega.github.io/vega-lite/docs/config.html#custom-format-type",
+      "valid": false
+    },
+    {
+      "chart": {
+        "$schema": "https://vega.github.io/schema/vega/v6.json",
+        "height": 100,
+        "marks": [],
+        "width": 100
+      },
+      "note": "unsupported: a Vega specification",
+      "params": {},
+      "problems": [
+        {
+          "path": "/$schema",
+          "problem": "unsupported"
+        }
+      ],
+      "source": "https://vega.github.io/vega/docs/specification/",
+      "valid": false
+    },
+    {
+      "chart": {
+        "config": {
+          "font": "Comic Sans MS"
+        },
+        "data": {
+          "values": [
+            {
+              "a": "A",
+              "b": 28
+            },
+            {
+              "a": "B",
+              "b": 55
+            }
+          ]
+        },
+        "encoding": {
+          "x": {
+            "field": "a",
+            "type": "nominal"
+          },
+          "y": {
+            "field": "b",
+            "type": "quantitative"
+          }
+        },
+        "mark": "bar"
+      },
+      "note": "unknown_font: a font family the Gear does not bundle, without a generic family",
+      "params": {},
+      "problems": [
+        {
+          "path": "/config/font",
+          "problem": "unknown_font"
+        }
+      ],
+      "source": "https://vega.github.io/vega-lite/docs/config.html#top-level-config",
+      "valid": false
+    },
+    {
+      "chart": {
+        "data": {
+          "values": [
+            {
+              "a": "A",
+              "b": 28
+            },
+            {
+              "a": "B",
+              "b": 55
+            }
+          ]
+        },
+        "encoding": {
+          "x": {
+            "field": "a",
+            "type": "nominal"
+          },
+          "y": {
+            "field": "b",
+            "type": "quantitative"
+          }
+        },
+        "mark": "bar",
+        "title": "ยอดขาย"
+      },
+      "note": "missing_glyph: Thai text, which no bundled font has",
+      "params": {},
+      "problems": [
+        {
+          "path": "",
+          "problem": "missing_glyph"
+        }
+      ],
+      "source": "https://github.com/notofonts/thai",
+      "valid": false
+    },
+    {
+      "chart": {
+        "data": {
+          "values": [
+            {
+              "a": "A",
+              "b": 28
+            },
+            {
+              "a": "B",
+              "b": 55
+            }
+          ]
+        },
+        "encoding": {
+          "x": {
+            "field": "a",
+            "type": "nominal"
+          },
+          "y": {
+            "field": "b",
+            "type": "quantitative"
+          }
+        },
+        "mark": "bars"
+      },
+      "note": "invalid: a mark type Vega-Lite does not have",
+      "params": {},
+      "problems": [
+        {
+          "path": "",
+          "problem": "invalid"
+        }
+      ],
+      "source": "https://vega.github.io/vega-lite/docs/mark.html#types",
+      "valid": false
+    }
+  ],
+  "echo": [
+    "svg",
+    "png",
+    "warnings",
+    "problems.detail"
+  ],
+  "operation": "render"
+}

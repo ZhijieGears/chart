@@ -6,6 +6,10 @@ import (
 
 	"github.com/ZhijieGears/devkit/go/bench"
 
+	"github.com/ZhijieGears/chart/bench/adapt/chartcase"
+	"github.com/ZhijieGears/chart/bench/adapt/goja"
+	"github.com/ZhijieGears/chart/bench/adapt/okage"
+	"github.com/ZhijieGears/chart/bench/adapt/own"
 	"github.com/ZhijieGears/chart/bench/cases"
 	"github.com/ZhijieGears/chart/internal/casejson"
 )
@@ -33,7 +37,23 @@ type Part struct {
 	Check      func(got any, k map[string]any) bool
 }
 
-var Parts []Part
+var Parts = []Part{
+	{
+		Name:  "svg",
+		Check: func(got any, k map[string]any) bool { s, ok := got.(string); return ok && chartcase.SVGMatches(s, k) },
+		Candidates: []Candidate{
+			{Name: Own, Footprint: "own-svg", Prepare: own.Prepare, Run: own.Run},
+			{Name: "goja", Footprint: "goja-svg", Prepare: goja.Prepare, Run: goja.Run},
+		},
+	},
+	{
+		Name:  "png",
+		Check: func(got any, k map[string]any) bool { b, ok := got.([]byte); return ok && chartcase.PNGMatches(b, k) },
+		Candidates: []Candidate{
+			{Name: "okage", Footprint: "okage-png", Prepare: okage.Prepare, Run: okage.Run},
+		},
+	},
+}
 
 func Find(names []string) ([]Part, error) {
 	if len(names) == 0 {

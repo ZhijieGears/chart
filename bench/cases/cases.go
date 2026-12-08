@@ -14,7 +14,13 @@ type Source struct {
 	Generate func() []map[string]any
 }
 
-var Sources = map[string]Source{}
+// drawn selects the cases of charts that are drawn: those of tests/sources/charts.json, which vl-convert drew.
+func drawn(c map[string]any) bool { return c["valid"] == true }
+
+var Sources = map[string]Source{
+	"svg": {File: "render.json", Select: drawn},
+	"png": {File: "render.json", Select: drawn},
+}
 
 func Of(part string) (Source, error) {
 	s, ok := Sources[part]

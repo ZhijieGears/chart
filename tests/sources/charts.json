@@ -1,0 +1,2468 @@
+{
+ "charts": [
+  {
+   "note": "bar: one bar per category",
+   "params": {},
+   "chart": {
+    "title": "Sales by region",
+    "data": {
+     "values": [
+      {
+       "region": "North",
+       "sales": 28
+      },
+      {
+       "region": "South",
+       "sales": 55
+      },
+      {
+       "region": "East",
+       "sales": 43
+      },
+      {
+       "region": "West",
+       "sales": 91
+      }
+     ]
+    },
+    "mark": "bar",
+    "encoding": {
+     "x": {
+      "field": "region",
+      "type": "nominal"
+     },
+     "y": {
+      "field": "sales",
+      "type": "quantitative"
+     }
+    }
+   }
+  },
+  {
+   "note": "bar: horizontal, sorted by value, labels at 0 degrees",
+   "params": {},
+   "chart": {
+    "title": "Sales by region",
+    "width": 300,
+    "data": {
+     "values": [
+      {
+       "region": "North",
+       "sales": 28
+      },
+      {
+       "region": "South",
+       "sales": 55
+      },
+      {
+       "region": "East",
+       "sales": 43
+      },
+      {
+       "region": "West",
+       "sales": 91
+      }
+     ]
+    },
+    "mark": "bar",
+    "encoding": {
+     "y": {
+      "field": "region",
+      "type": "nominal",
+      "sort": "-x"
+     },
+     "x": {
+      "field": "sales",
+      "type": "quantitative",
+      "title": "Sales (k)"
+     }
+    }
+   }
+  },
+  {
+   "note": "bar: stacked by a nominal color with a legend",
+   "params": {},
+   "chart": {
+    "title": "Quarterly sales",
+    "data": {
+     "values": [
+      {
+       "quarter": "Q1",
+       "region": "North",
+       "sales": 10
+      },
+      {
+       "quarter": "Q1",
+       "region": "South",
+       "sales": 20
+      },
+      {
+       "quarter": "Q2",
+       "region": "North",
+       "sales": 15
+      },
+      {
+       "quarter": "Q2",
+       "region": "South",
+       "sales": 5
+      },
+      {
+       "quarter": "Q3",
+       "region": "North",
+       "sales": 22
+      },
+      {
+       "quarter": "Q3",
+       "region": "South",
+       "sales": 18
+      }
+     ]
+    },
+    "mark": "bar",
+    "encoding": {
+     "x": {
+      "field": "quarter",
+      "type": "ordinal"
+     },
+     "y": {
+      "field": "sales",
+      "type": "quantitative"
+     },
+     "color": {
+      "field": "region",
+      "type": "nominal"
+     }
+    }
+   }
+  },
+  {
+   "note": "bar: grouped with xOffset",
+   "params": {},
+   "chart": {
+    "title": "Quarterly sales",
+    "data": {
+     "values": [
+      {
+       "quarter": "Q1",
+       "region": "North",
+       "sales": 10
+      },
+      {
+       "quarter": "Q1",
+       "region": "South",
+       "sales": 20
+      },
+      {
+       "quarter": "Q2",
+       "region": "North",
+       "sales": 15
+      },
+      {
+       "quarter": "Q2",
+       "region": "South",
+       "sales": 5
+      },
+      {
+       "quarter": "Q3",
+       "region": "North",
+       "sales": 22
+      },
+      {
+       "quarter": "Q3",
+       "region": "South",
+       "sales": 18
+      }
+     ]
+    },
+    "mark": "bar",
+    "encoding": {
+     "x": {
+      "field": "quarter",
+      "type": "ordinal",
+      "axis": {
+       "labelAngle": 0
+      }
+     },
+     "xOffset": {
+      "field": "region"
+     },
+     "y": {
+      "field": "sales",
+      "type": "quantitative"
+     },
+     "color": {
+      "field": "region",
+      "type": "nominal"
+     }
+    }
+   }
+  },
+  {
+   "note": "bar: the sum of rows by category (aggregate)",
+   "params": {},
+   "chart": {
+    "description": "Total sales per quarter",
+    "data": {
+     "values": [
+      {
+       "quarter": "Q1",
+       "region": "North",
+       "sales": 10
+      },
+      {
+       "quarter": "Q1",
+       "region": "South",
+       "sales": 20
+      },
+      {
+       "quarter": "Q2",
+       "region": "North",
+       "sales": 15
+      },
+      {
+       "quarter": "Q2",
+       "region": "South",
+       "sales": 5
+      },
+      {
+       "quarter": "Q3",
+       "region": "North",
+       "sales": 22
+      },
+      {
+       "quarter": "Q3",
+       "region": "South",
+       "sales": 18
+      }
+     ]
+    },
+    "mark": "bar",
+    "encoding": {
+     "x": {
+      "field": "quarter",
+      "type": "ordinal"
+     },
+     "y": {
+      "aggregate": "sum",
+      "field": "sales",
+      "type": "quantitative",
+      "title": "Total sales"
+     }
+    }
+   }
+  },
+  {
+   "note": "line: monthly values on a time axis",
+   "params": {},
+   "chart": {
+    "title": "Monthly orders",
+    "width": 400,
+    "data": {
+     "values": [
+      {
+       "month": "2026-01-01",
+       "value": 3
+      },
+      {
+       "month": "2026-02-01",
+       "value": 7
+      },
+      {
+       "month": "2026-03-01",
+       "value": 5
+      },
+      {
+       "month": "2026-04-01",
+       "value": 9
+      },
+      {
+       "month": "2026-05-01",
+       "value": 12
+      },
+      {
+       "month": "2026-06-01",
+       "value": 11
+      },
+      {
+       "month": "2026-07-01",
+       "value": 15
+      },
+      {
+       "month": "2026-08-01",
+       "value": 14
+      },
+      {
+       "month": "2026-09-01",
+       "value": 10
+      },
+      {
+       "month": "2026-10-01",
+       "value": 8
+      },
+      {
+       "month": "2026-11-01",
+       "value": 6
+      },
+      {
+       "month": "2026-12-01",
+       "value": 9
+      }
+     ]
+    },
+    "mark": "line",
+    "encoding": {
+     "x": {
+      "field": "month",
+      "type": "temporal"
+     },
+     "y": {
+      "field": "value",
+      "type": "quantitative"
+     }
+    }
+   }
+  },
+  {
+   "note": "line: two series by color, with points",
+   "params": {},
+   "chart": {
+    "title": "Daily visits",
+    "data": {
+     "values": [
+      {
+       "day": "2026-03-01",
+       "site": "Madrid",
+       "visits": 121
+      },
+      {
+       "day": "2026-03-02",
+       "site": "Madrid",
+       "visits": 117
+      },
+      {
+       "day": "2026-03-03",
+       "site": "Madrid",
+       "visits": 113
+      },
+      {
+       "day": "2026-03-04",
+       "site": "Madrid",
+       "visits": 109
+      },
+      {
+       "day": "2026-03-05",
+       "site": "Madrid",
+       "visits": 105
+      },
+      {
+       "day": "2026-03-06",
+       "site": "Madrid",
+       "visits": 101
+      },
+      {
+       "day": "2026-03-07",
+       "site": "Madrid",
+       "visits": 138
+      },
+      {
+       "day": "2026-03-08",
+       "site": "Madrid",
+       "visits": 134
+      },
+      {
+       "day": "2026-03-09",
+       "site": "Madrid",
+       "visits": 130
+      },
+      {
+       "day": "2026-03-10",
+       "site": "Madrid",
+       "visits": 126
+      },
+      {
+       "day": "2026-03-01",
+       "site": "Shanghai",
+       "visits": 142
+      },
+      {
+       "day": "2026-03-02",
+       "site": "Shanghai",
+       "visits": 179
+      },
+      {
+       "day": "2026-03-03",
+       "site": "Shanghai",
+       "visits": 175
+      },
+      {
+       "day": "2026-03-04",
+       "site": "Shanghai",
+       "visits": 171
+      },
+      {
+       "day": "2026-03-05",
+       "site": "Shanghai",
+       "visits": 167
+      },
+      {
+       "day": "2026-03-06",
+       "site": "Shanghai",
+       "visits": 163
+      },
+      {
+       "day": "2026-03-07",
+       "site": "Shanghai",
+       "visits": 159
+      },
+      {
+       "day": "2026-03-08",
+       "site": "Shanghai",
+       "visits": 155
+      },
+      {
+       "day": "2026-03-09",
+       "site": "Shanghai",
+       "visits": 151
+      },
+      {
+       "day": "2026-03-10",
+       "site": "Shanghai",
+       "visits": 147
+      }
+     ]
+    },
+    "mark": {
+     "type": "line",
+     "point": true
+    },
+    "encoding": {
+     "x": {
+      "field": "day",
+      "type": "temporal"
+     },
+     "y": {
+      "field": "visits",
+      "type": "quantitative",
+      "scale": {
+       "zero": false
+      }
+     },
+     "color": {
+      "field": "site",
+      "type": "nominal"
+     }
+    }
+   }
+  },
+  {
+   "note": "area: stacked areas",
+   "params": {},
+   "chart": {
+    "title": "Daily visits",
+    "data": {
+     "values": [
+      {
+       "day": "2026-03-01",
+       "site": "Madrid",
+       "visits": 121
+      },
+      {
+       "day": "2026-03-02",
+       "site": "Madrid",
+       "visits": 117
+      },
+      {
+       "day": "2026-03-03",
+       "site": "Madrid",
+       "visits": 113
+      },
+      {
+       "day": "2026-03-04",
+       "site": "Madrid",
+       "visits": 109
+      },
+      {
+       "day": "2026-03-05",
+       "site": "Madrid",
+       "visits": 105
+      },
+      {
+       "day": "2026-03-06",
+       "site": "Madrid",
+       "visits": 101
+      },
+      {
+       "day": "2026-03-07",
+       "site": "Madrid",
+       "visits": 138
+      },
+      {
+       "day": "2026-03-08",
+       "site": "Madrid",
+       "visits": 134
+      },
+      {
+       "day": "2026-03-09",
+       "site": "Madrid",
+       "visits": 130
+      },
+      {
+       "day": "2026-03-10",
+       "site": "Madrid",
+       "visits": 126
+      },
+      {
+       "day": "2026-03-01",
+       "site": "Shanghai",
+       "visits": 142
+      },
+      {
+       "day": "2026-03-02",
+       "site": "Shanghai",
+       "visits": 179
+      },
+      {
+       "day": "2026-03-03",
+       "site": "Shanghai",
+       "visits": 175
+      },
+      {
+       "day": "2026-03-04",
+       "site": "Shanghai",
+       "visits": 171
+      },
+      {
+       "day": "2026-03-05",
+       "site": "Shanghai",
+       "visits": 167
+      },
+      {
+       "day": "2026-03-06",
+       "site": "Shanghai",
+       "visits": 163
+      },
+      {
+       "day": "2026-03-07",
+       "site": "Shanghai",
+       "visits": 159
+      },
+      {
+       "day": "2026-03-08",
+       "site": "Shanghai",
+       "visits": 155
+      },
+      {
+       "day": "2026-03-09",
+       "site": "Shanghai",
+       "visits": 151
+      },
+      {
+       "day": "2026-03-10",
+       "site": "Shanghai",
+       "visits": 147
+      }
+     ]
+    },
+    "mark": "area",
+    "encoding": {
+     "x": {
+      "field": "day",
+      "type": "temporal"
+     },
+     "y": {
+      "field": "visits",
+      "type": "quantitative"
+     },
+     "color": {
+      "field": "site",
+      "type": "nominal"
+     }
+    }
+   }
+  },
+  {
+   "note": "scatter: points colored by group, sized by a field",
+   "params": {},
+   "chart": {
+    "title": "Measurements",
+    "data": {
+     "values": [
+      {
+       "x": 1.0,
+       "y": -2.0,
+       "group": "A",
+       "size": 10
+      },
+      {
+       "x": 1.37,
+       "y": 5.3,
+       "group": "B",
+       "size": 20
+      },
+      {
+       "x": 1.74,
+       "y": 1.6,
+       "group": "C",
+       "size": 30
+      },
+      {
+       "x": 2.11,
+       "y": 8.9,
+       "group": "A",
+       "size": 40
+      },
+      {
+       "x": 2.48,
+       "y": 5.2,
+       "group": "B",
+       "size": 50
+      },
+      {
+       "x": 2.85,
+       "y": 1.5,
+       "group": "C",
+       "size": 10
+      },
+      {
+       "x": 3.22,
+       "y": 8.8,
+       "group": "A",
+       "size": 20
+      },
+      {
+       "x": 3.59,
+       "y": 5.1,
+       "group": "B",
+       "size": 30
+      },
+      {
+       "x": 3.96,
+       "y": 1.4,
+       "group": "C",
+       "size": 40
+      },
+      {
+       "x": 4.33,
+       "y": 8.7,
+       "group": "A",
+       "size": 50
+      },
+      {
+       "x": 4.7,
+       "y": 5.0,
+       "group": "B",
+       "size": 10
+      },
+      {
+       "x": 5.07,
+       "y": 1.3,
+       "group": "C",
+       "size": 20
+      },
+      {
+       "x": 5.44,
+       "y": 8.6,
+       "group": "A",
+       "size": 30
+      },
+      {
+       "x": 5.81,
+       "y": 4.9,
+       "group": "B",
+       "size": 40
+      },
+      {
+       "x": 6.18,
+       "y": 1.2,
+       "group": "C",
+       "size": 50
+      },
+      {
+       "x": 6.55,
+       "y": 8.5,
+       "group": "A",
+       "size": 10
+      },
+      {
+       "x": 6.92,
+       "y": 4.8,
+       "group": "B",
+       "size": 20
+      },
+      {
+       "x": 7.29,
+       "y": 1.1,
+       "group": "C",
+       "size": 30
+      },
+      {
+       "x": 7.66,
+       "y": 8.4,
+       "group": "A",
+       "size": 40
+      },
+      {
+       "x": 8.03,
+       "y": 4.7,
+       "group": "B",
+       "size": 50
+      },
+      {
+       "x": 8.4,
+       "y": 1.0,
+       "group": "C",
+       "size": 10
+      },
+      {
+       "x": 8.77,
+       "y": 8.3,
+       "group": "A",
+       "size": 20
+      },
+      {
+       "x": 9.14,
+       "y": 4.6,
+       "group": "B",
+       "size": 30
+      },
+      {
+       "x": 9.51,
+       "y": 0.9,
+       "group": "C",
+       "size": 40
+      },
+      {
+       "x": 9.88,
+       "y": 8.2,
+       "group": "A",
+       "size": 50
+      },
+      {
+       "x": 1.25,
+       "y": 4.5,
+       "group": "B",
+       "size": 10
+      },
+      {
+       "x": 1.62,
+       "y": 0.8,
+       "group": "C",
+       "size": 20
+      },
+      {
+       "x": 1.99,
+       "y": 8.1,
+       "group": "A",
+       "size": 30
+      },
+      {
+       "x": 2.36,
+       "y": 4.4,
+       "group": "B",
+       "size": 40
+      },
+      {
+       "x": 2.73,
+       "y": 0.7,
+       "group": "C",
+       "size": 50
+      }
+     ]
+    },
+    "mark": "point",
+    "encoding": {
+     "x": {
+      "field": "x",
+      "type": "quantitative"
+     },
+     "y": {
+      "field": "y",
+      "type": "quantitative"
+     },
+     "color": {
+      "field": "group",
+      "type": "nominal"
+     },
+     "size": {
+      "field": "size",
+      "type": "quantitative"
+     }
+    }
+   }
+  },
+  {
+   "note": "scatter: filled circles with shapes by group",
+   "params": {},
+   "chart": {
+    "title": "Measurements",
+    "data": {
+     "values": [
+      {
+       "x": 1.0,
+       "y": -2.0,
+       "group": "A",
+       "size": 10
+      },
+      {
+       "x": 1.37,
+       "y": 5.3,
+       "group": "B",
+       "size": 20
+      },
+      {
+       "x": 1.74,
+       "y": 1.6,
+       "group": "C",
+       "size": 30
+      },
+      {
+       "x": 2.11,
+       "y": 8.9,
+       "group": "A",
+       "size": 40
+      },
+      {
+       "x": 2.48,
+       "y": 5.2,
+       "group": "B",
+       "size": 50
+      },
+      {
+       "x": 2.85,
+       "y": 1.5,
+       "group": "C",
+       "size": 10
+      },
+      {
+       "x": 3.22,
+       "y": 8.8,
+       "group": "A",
+       "size": 20
+      },
+      {
+       "x": 3.59,
+       "y": 5.1,
+       "group": "B",
+       "size": 30
+      },
+      {
+       "x": 3.96,
+       "y": 1.4,
+       "group": "C",
+       "size": 40
+      },
+      {
+       "x": 4.33,
+       "y": 8.7,
+       "group": "A",
+       "size": 50
+      },
+      {
+       "x": 4.7,
+       "y": 5.0,
+       "group": "B",
+       "size": 10
+      },
+      {
+       "x": 5.07,
+       "y": 1.3,
+       "group": "C",
+       "size": 20
+      },
+      {
+       "x": 5.44,
+       "y": 8.6,
+       "group": "A",
+       "size": 30
+      },
+      {
+       "x": 5.81,
+       "y": 4.9,
+       "group": "B",
+       "size": 40
+      },
+      {
+       "x": 6.18,
+       "y": 1.2,
+       "group": "C",
+       "size": 50
+      },
+      {
+       "x": 6.55,
+       "y": 8.5,
+       "group": "A",
+       "size": 10
+      },
+      {
+       "x": 6.92,
+       "y": 4.8,
+       "group": "B",
+       "size": 20
+      },
+      {
+       "x": 7.29,
+       "y": 1.1,
+       "group": "C",
+       "size": 30
+      },
+      {
+       "x": 7.66,
+       "y": 8.4,
+       "group": "A",
+       "size": 40
+      },
+      {
+       "x": 8.03,
+       "y": 4.7,
+       "group": "B",
+       "size": 50
+      },
+      {
+       "x": 8.4,
+       "y": 1.0,
+       "group": "C",
+       "size": 10
+      },
+      {
+       "x": 8.77,
+       "y": 8.3,
+       "group": "A",
+       "size": 20
+      },
+      {
+       "x": 9.14,
+       "y": 4.6,
+       "group": "B",
+       "size": 30
+      },
+      {
+       "x": 9.51,
+       "y": 0.9,
+       "group": "C",
+       "size": 40
+      },
+      {
+       "x": 9.88,
+       "y": 8.2,
+       "group": "A",
+       "size": 50
+      },
+      {
+       "x": 1.25,
+       "y": 4.5,
+       "group": "B",
+       "size": 10
+      },
+      {
+       "x": 1.62,
+       "y": 0.8,
+       "group": "C",
+       "size": 20
+      },
+      {
+       "x": 1.99,
+       "y": 8.1,
+       "group": "A",
+       "size": 30
+      },
+      {
+       "x": 2.36,
+       "y": 4.4,
+       "group": "B",
+       "size": 40
+      },
+      {
+       "x": 2.73,
+       "y": 0.7,
+       "group": "C",
+       "size": 50
+      }
+     ]
+    },
+    "mark": {
+     "type": "point",
+     "filled": true
+    },
+    "encoding": {
+     "x": {
+      "field": "x",
+      "type": "quantitative"
+     },
+     "y": {
+      "field": "y",
+      "type": "quantitative"
+     },
+     "shape": {
+      "field": "group",
+      "type": "nominal"
+     }
+    }
+   }
+  },
+  {
+   "note": "pie: arc by theta with a legend",
+   "params": {},
+   "chart": {
+    "title": "Orders by channel",
+    "data": {
+     "values": [
+      {
+       "channel": "Web",
+       "share": 45
+      },
+      {
+       "channel": "Store",
+       "share": 30
+      },
+      {
+       "channel": "Phone",
+       "share": 15
+      },
+      {
+       "channel": "Partner",
+       "share": 10
+      }
+     ]
+    },
+    "mark": "arc",
+    "encoding": {
+     "theta": {
+      "field": "share",
+      "type": "quantitative"
+     },
+     "color": {
+      "field": "channel",
+      "type": "nominal"
+     }
+    }
+   }
+  },
+  {
+   "note": "pie: donut with value labels in a layer",
+   "params": {},
+   "chart": {
+    "title": "Orders by channel",
+    "data": {
+     "values": [
+      {
+       "channel": "Web",
+       "share": 45
+      },
+      {
+       "channel": "Store",
+       "share": 30
+      },
+      {
+       "channel": "Phone",
+       "share": 15
+      },
+      {
+       "channel": "Partner",
+       "share": 10
+      }
+     ]
+    },
+    "encoding": {
+     "theta": {
+      "field": "share",
+      "type": "quantitative",
+      "stack": true
+     },
+     "color": {
+      "field": "channel",
+      "type": "nominal",
+      "legend": null
+     }
+    },
+    "layer": [
+     {
+      "mark": {
+       "type": "arc",
+       "innerRadius": 50,
+       "outerRadius": 110
+      }
+     },
+     {
+      "mark": {
+       "type": "text",
+       "radius": 130
+      },
+      "encoding": {
+       "text": {
+        "field": "channel",
+        "type": "nominal"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "note": "heatmap: rect by two nominal fields, color by value",
+   "params": {},
+   "chart": {
+    "title": "Load by hour",
+    "data": {
+     "values": [
+      {
+       "weekday": "Mon",
+       "hour": 8,
+       "load": 6
+      },
+      {
+       "weekday": "Mon",
+       "hour": 9,
+       "load": 13
+      },
+      {
+       "weekday": "Mon",
+       "hour": 10,
+       "load": 20
+      },
+      {
+       "weekday": "Mon",
+       "hour": 11,
+       "load": 27
+      },
+      {
+       "weekday": "Mon",
+       "hour": 12,
+       "load": 34
+      },
+      {
+       "weekday": "Mon",
+       "hour": 13,
+       "load": 41
+      },
+      {
+       "weekday": "Mon",
+       "hour": 14,
+       "load": 48
+      },
+      {
+       "weekday": "Mon",
+       "hour": 15,
+       "load": 5
+      },
+      {
+       "weekday": "Mon",
+       "hour": 16,
+       "load": 12
+      },
+      {
+       "weekday": "Mon",
+       "hour": 17,
+       "load": 19
+      },
+      {
+       "weekday": "Tue",
+       "hour": 8,
+       "load": 19
+      },
+      {
+       "weekday": "Tue",
+       "hour": 9,
+       "load": 26
+      },
+      {
+       "weekday": "Tue",
+       "hour": 10,
+       "load": 33
+      },
+      {
+       "weekday": "Tue",
+       "hour": 11,
+       "load": 40
+      },
+      {
+       "weekday": "Tue",
+       "hour": 12,
+       "load": 47
+      },
+      {
+       "weekday": "Tue",
+       "hour": 13,
+       "load": 4
+      },
+      {
+       "weekday": "Tue",
+       "hour": 14,
+       "load": 11
+      },
+      {
+       "weekday": "Tue",
+       "hour": 15,
+       "load": 18
+      },
+      {
+       "weekday": "Tue",
+       "hour": 16,
+       "load": 25
+      },
+      {
+       "weekday": "Tue",
+       "hour": 17,
+       "load": 32
+      },
+      {
+       "weekday": "Wed",
+       "hour": 8,
+       "load": 32
+      },
+      {
+       "weekday": "Wed",
+       "hour": 9,
+       "load": 39
+      },
+      {
+       "weekday": "Wed",
+       "hour": 10,
+       "load": 46
+      },
+      {
+       "weekday": "Wed",
+       "hour": 11,
+       "load": 3
+      },
+      {
+       "weekday": "Wed",
+       "hour": 12,
+       "load": 10
+      },
+      {
+       "weekday": "Wed",
+       "hour": 13,
+       "load": 17
+      },
+      {
+       "weekday": "Wed",
+       "hour": 14,
+       "load": 24
+      },
+      {
+       "weekday": "Wed",
+       "hour": 15,
+       "load": 31
+      },
+      {
+       "weekday": "Wed",
+       "hour": 16,
+       "load": 38
+      },
+      {
+       "weekday": "Wed",
+       "hour": 17,
+       "load": 45
+      },
+      {
+       "weekday": "Thu",
+       "hour": 8,
+       "load": 45
+      },
+      {
+       "weekday": "Thu",
+       "hour": 9,
+       "load": 2
+      },
+      {
+       "weekday": "Thu",
+       "hour": 10,
+       "load": 9
+      },
+      {
+       "weekday": "Thu",
+       "hour": 11,
+       "load": 16
+      },
+      {
+       "weekday": "Thu",
+       "hour": 12,
+       "load": 23
+      },
+      {
+       "weekday": "Thu",
+       "hour": 13,
+       "load": 30
+      },
+      {
+       "weekday": "Thu",
+       "hour": 14,
+       "load": 37
+      },
+      {
+       "weekday": "Thu",
+       "hour": 15,
+       "load": 44
+      },
+      {
+       "weekday": "Thu",
+       "hour": 16,
+       "load": 1
+      },
+      {
+       "weekday": "Thu",
+       "hour": 17,
+       "load": 8
+      },
+      {
+       "weekday": "Fri",
+       "hour": 8,
+       "load": 8
+      },
+      {
+       "weekday": "Fri",
+       "hour": 9,
+       "load": 15
+      },
+      {
+       "weekday": "Fri",
+       "hour": 10,
+       "load": 22
+      },
+      {
+       "weekday": "Fri",
+       "hour": 11,
+       "load": 29
+      },
+      {
+       "weekday": "Fri",
+       "hour": 12,
+       "load": 36
+      },
+      {
+       "weekday": "Fri",
+       "hour": 13,
+       "load": 43
+      },
+      {
+       "weekday": "Fri",
+       "hour": 14,
+       "load": 0
+      },
+      {
+       "weekday": "Fri",
+       "hour": 15,
+       "load": 7
+      },
+      {
+       "weekday": "Fri",
+       "hour": 16,
+       "load": 14
+      },
+      {
+       "weekday": "Fri",
+       "hour": 17,
+       "load": 21
+      }
+     ]
+    },
+    "mark": "rect",
+    "encoding": {
+     "x": {
+      "field": "hour",
+      "type": "ordinal"
+     },
+     "y": {
+      "field": "weekday",
+      "type": "nominal",
+      "sort": [
+       "Mon",
+       "Tue",
+       "Wed",
+       "Thu",
+       "Fri"
+      ]
+     },
+     "color": {
+      "field": "load",
+      "type": "quantitative"
+     }
+    }
+   }
+  },
+  {
+   "note": "heatmap: with the value written in each cell",
+   "params": {},
+   "chart": {
+    "title": "Load by hour",
+    "data": {
+     "values": [
+      {
+       "weekday": "Mon",
+       "hour": 8,
+       "load": 6
+      },
+      {
+       "weekday": "Mon",
+       "hour": 9,
+       "load": 13
+      },
+      {
+       "weekday": "Mon",
+       "hour": 10,
+       "load": 20
+      },
+      {
+       "weekday": "Mon",
+       "hour": 11,
+       "load": 27
+      },
+      {
+       "weekday": "Mon",
+       "hour": 12,
+       "load": 34
+      },
+      {
+       "weekday": "Mon",
+       "hour": 13,
+       "load": 41
+      },
+      {
+       "weekday": "Mon",
+       "hour": 14,
+       "load": 48
+      },
+      {
+       "weekday": "Mon",
+       "hour": 15,
+       "load": 5
+      },
+      {
+       "weekday": "Mon",
+       "hour": 16,
+       "load": 12
+      },
+      {
+       "weekday": "Mon",
+       "hour": 17,
+       "load": 19
+      },
+      {
+       "weekday": "Tue",
+       "hour": 8,
+       "load": 19
+      },
+      {
+       "weekday": "Tue",
+       "hour": 9,
+       "load": 26
+      },
+      {
+       "weekday": "Tue",
+       "hour": 10,
+       "load": 33
+      },
+      {
+       "weekday": "Tue",
+       "hour": 11,
+       "load": 40
+      },
+      {
+       "weekday": "Tue",
+       "hour": 12,
+       "load": 47
+      },
+      {
+       "weekday": "Tue",
+       "hour": 13,
+       "load": 4
+      },
+      {
+       "weekday": "Tue",
+       "hour": 14,
+       "load": 11
+      },
+      {
+       "weekday": "Tue",
+       "hour": 15,
+       "load": 18
+      },
+      {
+       "weekday": "Tue",
+       "hour": 16,
+       "load": 25
+      },
+      {
+       "weekday": "Tue",
+       "hour": 17,
+       "load": 32
+      }
+     ]
+    },
+    "encoding": {
+     "x": {
+      "field": "hour",
+      "type": "ordinal"
+     },
+     "y": {
+      "field": "weekday",
+      "type": "nominal"
+     }
+    },
+    "layer": [
+     {
+      "mark": "rect",
+      "encoding": {
+       "color": {
+        "field": "load",
+        "type": "quantitative",
+        "scale": {
+         "scheme": "blues"
+        }
+       }
+      }
+     },
+     {
+      "mark": "text",
+      "encoding": {
+       "text": {
+        "field": "load",
+        "type": "quantitative"
+       }
+      }
+     }
+    ]
+   }
+  },
+  {
+   "note": "gantt: bars from start to end on a time axis",
+   "params": {},
+   "chart": {
+    "title": "Project plan",
+    "width": 400,
+    "data": {
+     "values": [
+      {
+       "task": "Design",
+       "start": "2026-01-05",
+       "end": "2026-01-23",
+       "phase": "Plan"
+      },
+      {
+       "task": "Build",
+       "start": "2026-01-19",
+       "end": "2026-03-06",
+       "phase": "Do"
+      },
+      {
+       "task": "Test",
+       "start": "2026-02-23",
+       "end": "2026-03-20",
+       "phase": "Do"
+      },
+      {
+       "task": "Launch",
+       "start": "2026-03-23",
+       "end": "2026-03-27",
+       "phase": "Ship"
+      }
+     ]
+    },
+    "mark": "bar",
+    "encoding": {
+     "y": {
+      "field": "task",
+      "type": "nominal",
+      "sort": null
+     },
+     "x": {
+      "field": "start",
+      "type": "temporal"
+     },
+     "x2": {
+      "field": "end"
+     }
+    }
+   }
+  },
+  {
+   "note": "gantt: colored by phase, rounded corners",
+   "params": {},
+   "chart": {
+    "title": "Project plan",
+    "width": 400,
+    "data": {
+     "values": [
+      {
+       "task": "Design",
+       "start": "2026-01-05",
+       "end": "2026-01-23",
+       "phase": "Plan"
+      },
+      {
+       "task": "Build",
+       "start": "2026-01-19",
+       "end": "2026-03-06",
+       "phase": "Do"
+      },
+      {
+       "task": "Test",
+       "start": "2026-02-23",
+       "end": "2026-03-20",
+       "phase": "Do"
+      },
+      {
+       "task": "Launch",
+       "start": "2026-03-23",
+       "end": "2026-03-27",
+       "phase": "Ship"
+      }
+     ]
+    },
+    "mark": {
+     "type": "bar",
+     "cornerRadius": 3
+    },
+    "encoding": {
+     "y": {
+      "field": "task",
+      "type": "nominal",
+      "sort": null
+     },
+     "x": {
+      "field": "start",
+      "type": "temporal",
+      "title": "Date"
+     },
+     "x2": {
+      "field": "end"
+     },
+     "color": {
+      "field": "phase",
+      "type": "nominal"
+     }
+    }
+   }
+  },
+  {
+   "note": "cjk: Chinese title, labels and axis titles",
+   "params": {},
+   "chart": {
+    "title": "季度销售额",
+    "data": {
+     "values": [
+      {
+       "地区": "华北",
+       "销售额": 28
+      },
+      {
+       "地区": "华南",
+       "销售额": 55
+      },
+      {
+       "地区": "西部地区",
+       "销售额": 43
+      }
+     ]
+    },
+    "mark": "bar",
+    "encoding": {
+     "x": {
+      "field": "地区",
+      "type": "nominal",
+      "axis": {
+       "labelAngle": 0
+      }
+     },
+     "y": {
+      "field": "销售额",
+      "type": "quantitative"
+     }
+    }
+   }
+  },
+  {
+   "note": "cjk: Japanese and Korean legend labels",
+   "params": {},
+   "chart": {
+    "title": "売上 / 매출",
+    "data": {
+     "values": [
+      {
+       "k": "東京",
+       "v": 4
+      },
+      {
+       "k": "서울",
+       "v": 6
+      },
+      {
+       "k": "大阪",
+       "v": 3
+      }
+     ]
+    },
+    "mark": "arc",
+    "encoding": {
+     "theta": {
+      "field": "v",
+      "type": "quantitative"
+     },
+     "color": {
+      "field": "k",
+      "type": "nominal",
+      "title": "都市 / 도시"
+     }
+    }
+   }
+  },
+  {
+   "note": "rtl: Arabic labels and titles in the regular weight",
+   "params": {},
+   "chart": {
+    "title": "المبيعات حسب المنطقة",
+    "data": {
+     "values": [
+      {
+       "r": "الشمال",
+       "v": 28
+      },
+      {
+       "r": "الجنوب",
+       "v": 55
+      },
+      {
+       "r": "الشرق",
+       "v": 43
+      }
+     ]
+    },
+    "mark": "bar",
+    "encoding": {
+     "y": {
+      "field": "r",
+      "type": "nominal",
+      "title": "المنطقة"
+     },
+     "x": {
+      "field": "v",
+      "type": "quantitative",
+      "title": "المبيعات"
+     }
+    },
+    "config": {
+     "title": {
+      "fontWeight": "normal"
+     },
+     "axis": {
+      "titleFontWeight": "normal"
+     }
+    }
+   }
+  },
+  {
+   "note": "rtl: Hebrew labels mixed with numbers",
+   "params": {},
+   "chart": {
+    "title": "מכירות 2026",
+    "data": {
+     "values": [
+      {
+       "r": "צפון",
+       "v": 28
+      },
+      {
+       "r": "דרום",
+       "v": 55
+      }
+     ]
+    },
+    "mark": "bar",
+    "encoding": {
+     "x": {
+      "field": "r",
+      "type": "nominal",
+      "axis": {
+       "labelAngle": 0
+      }
+     },
+     "y": {
+      "field": "v",
+      "type": "quantitative",
+      "title": "סכום"
+     }
+    }
+   }
+  },
+  {
+   "note": "locale: Chinese month names and number format",
+   "params": {
+    "locale": "zh-CN"
+   },
+   "chart": {
+    "title": "月度订单",
+    "width": 400,
+    "data": {
+     "values": [
+      {
+       "month": "2026-01-01",
+       "value": 3000
+      },
+      {
+       "month": "2026-02-01",
+       "value": 7000
+      },
+      {
+       "month": "2026-03-01",
+       "value": 5000
+      },
+      {
+       "month": "2026-04-01",
+       "value": 9000
+      },
+      {
+       "month": "2026-05-01",
+       "value": 12000
+      },
+      {
+       "month": "2026-06-01",
+       "value": 11000
+      },
+      {
+       "month": "2026-07-01",
+       "value": 15000
+      },
+      {
+       "month": "2026-08-01",
+       "value": 14000
+      },
+      {
+       "month": "2026-09-01",
+       "value": 10000
+      },
+      {
+       "month": "2026-10-01",
+       "value": 8000
+      },
+      {
+       "month": "2026-11-01",
+       "value": 6000
+      },
+      {
+       "month": "2026-12-01",
+       "value": 9000
+      }
+     ]
+    },
+    "mark": "line",
+    "encoding": {
+     "x": {
+      "field": "month",
+      "type": "temporal"
+     },
+     "y": {
+      "field": "value",
+      "type": "quantitative"
+     }
+    }
+   }
+  },
+  {
+   "note": "locale: Spanish decimal comma and currency",
+   "params": {
+    "locale": "es-ES"
+   },
+   "chart": {
+    "title": "Ventas",
+    "data": {
+     "values": [
+      {
+       "m": "ene",
+       "v": 1234.5
+      },
+      {
+       "m": "feb",
+       "v": 2345.25
+      }
+     ]
+    },
+    "mark": "bar",
+    "encoding": {
+     "x": {
+      "field": "m",
+      "type": "nominal",
+      "sort": null
+     },
+     "y": {
+      "field": "v",
+      "type": "quantitative",
+      "axis": {
+       "format": "$,.2f"
+      }
+     }
+    }
+   }
+  },
+  {
+   "note": "time: wall-clock times without a zone stay as written",
+   "params": {},
+   "chart": {
+    "title": "Readings",
+    "width": 300,
+    "data": {
+     "values": [
+      {
+       "t": "2026-03-01T08:00:00",
+       "v": 1
+      },
+      {
+       "t": "2026-03-01T12:30:00",
+       "v": 4
+      },
+      {
+       "t": "2026-03-01T18:00:00",
+       "v": 2
+      }
+     ]
+    },
+    "mark": "line",
+    "encoding": {
+     "x": {
+      "field": "t",
+      "type": "temporal",
+      "axis": {
+       "format": "%H:%M"
+      }
+     },
+     "y": {
+      "field": "v",
+      "type": "quantitative"
+     }
+    }
+   }
+  },
+  {
+   "note": "time: times with an offset are shown in UTC",
+   "params": {},
+   "chart": {
+    "title": "Readings",
+    "width": 300,
+    "data": {
+     "values": [
+      {
+       "t": "2026-03-01T08:00:00+08:00",
+       "v": 1
+      },
+      {
+       "t": "2026-03-01T12:30:00Z",
+       "v": 4
+      },
+      {
+       "t": "2026-03-01T18:00:00-05:00",
+       "v": 2
+      }
+     ]
+    },
+    "mark": "point",
+    "encoding": {
+     "x": {
+      "field": "t",
+      "type": "temporal",
+      "axis": {
+       "format": "%d %H:%M"
+      }
+     },
+     "y": {
+      "field": "v",
+      "type": "quantitative"
+     }
+    }
+   }
+  },
+  {
+   "note": "facet: small multiples in columns",
+   "params": {},
+   "chart": {
+    "title": "Daily visits by site",
+    "data": {
+     "values": [
+      {
+       "day": "2026-03-01",
+       "site": "Madrid",
+       "visits": 121
+      },
+      {
+       "day": "2026-03-02",
+       "site": "Madrid",
+       "visits": 117
+      },
+      {
+       "day": "2026-03-03",
+       "site": "Madrid",
+       "visits": 113
+      },
+      {
+       "day": "2026-03-04",
+       "site": "Madrid",
+       "visits": 109
+      },
+      {
+       "day": "2026-03-05",
+       "site": "Madrid",
+       "visits": 105
+      },
+      {
+       "day": "2026-03-06",
+       "site": "Madrid",
+       "visits": 101
+      },
+      {
+       "day": "2026-03-07",
+       "site": "Madrid",
+       "visits": 138
+      },
+      {
+       "day": "2026-03-08",
+       "site": "Madrid",
+       "visits": 134
+      },
+      {
+       "day": "2026-03-09",
+       "site": "Madrid",
+       "visits": 130
+      },
+      {
+       "day": "2026-03-10",
+       "site": "Madrid",
+       "visits": 126
+      },
+      {
+       "day": "2026-03-01",
+       "site": "Shanghai",
+       "visits": 142
+      },
+      {
+       "day": "2026-03-02",
+       "site": "Shanghai",
+       "visits": 179
+      },
+      {
+       "day": "2026-03-03",
+       "site": "Shanghai",
+       "visits": 175
+      },
+      {
+       "day": "2026-03-04",
+       "site": "Shanghai",
+       "visits": 171
+      },
+      {
+       "day": "2026-03-05",
+       "site": "Shanghai",
+       "visits": 167
+      },
+      {
+       "day": "2026-03-06",
+       "site": "Shanghai",
+       "visits": 163
+      },
+      {
+       "day": "2026-03-07",
+       "site": "Shanghai",
+       "visits": 159
+      },
+      {
+       "day": "2026-03-08",
+       "site": "Shanghai",
+       "visits": 155
+      },
+      {
+       "day": "2026-03-09",
+       "site": "Shanghai",
+       "visits": 151
+      },
+      {
+       "day": "2026-03-10",
+       "site": "Shanghai",
+       "visits": 147
+      }
+     ]
+    },
+    "facet": {
+     "field": "site",
+     "type": "nominal",
+     "columns": 2
+    },
+    "spec": {
+     "width": 200,
+     "height": 120,
+     "mark": "line",
+     "encoding": {
+      "x": {
+       "field": "day",
+       "type": "temporal"
+      },
+      "y": {
+       "field": "visits",
+       "type": "quantitative"
+      }
+     }
+    }
+   }
+  },
+  {
+   "note": "png: bar at scale 2",
+   "params": {
+    "format": "png",
+    "scale": 2
+   },
+   "chart": {
+    "title": "Sales by region",
+    "data": {
+     "values": [
+      {
+       "region": "North",
+       "sales": 28
+      },
+      {
+       "region": "South",
+       "sales": 55
+      },
+      {
+       "region": "East",
+       "sales": 43
+      },
+      {
+       "region": "West",
+       "sales": 91
+      }
+     ]
+    },
+    "mark": "bar",
+    "encoding": {
+     "x": {
+      "field": "region",
+      "type": "nominal"
+     },
+     "y": {
+      "field": "sales",
+      "type": "quantitative"
+     }
+    }
+   }
+  },
+  {
+   "note": "png: heatmap at scale 1",
+   "params": {
+    "format": "png"
+   },
+   "chart": {
+    "title": "Load by hour",
+    "data": {
+     "values": [
+      {
+       "weekday": "Mon",
+       "hour": 8,
+       "load": 6
+      },
+      {
+       "weekday": "Mon",
+       "hour": 9,
+       "load": 13
+      },
+      {
+       "weekday": "Mon",
+       "hour": 10,
+       "load": 20
+      },
+      {
+       "weekday": "Mon",
+       "hour": 11,
+       "load": 27
+      },
+      {
+       "weekday": "Mon",
+       "hour": 12,
+       "load": 34
+      },
+      {
+       "weekday": "Mon",
+       "hour": 13,
+       "load": 41
+      },
+      {
+       "weekday": "Mon",
+       "hour": 14,
+       "load": 48
+      },
+      {
+       "weekday": "Mon",
+       "hour": 15,
+       "load": 5
+      },
+      {
+       "weekday": "Mon",
+       "hour": 16,
+       "load": 12
+      },
+      {
+       "weekday": "Mon",
+       "hour": 17,
+       "load": 19
+      },
+      {
+       "weekday": "Tue",
+       "hour": 8,
+       "load": 19
+      },
+      {
+       "weekday": "Tue",
+       "hour": 9,
+       "load": 26
+      },
+      {
+       "weekday": "Tue",
+       "hour": 10,
+       "load": 33
+      },
+      {
+       "weekday": "Tue",
+       "hour": 11,
+       "load": 40
+      },
+      {
+       "weekday": "Tue",
+       "hour": 12,
+       "load": 47
+      },
+      {
+       "weekday": "Tue",
+       "hour": 13,
+       "load": 4
+      },
+      {
+       "weekday": "Tue",
+       "hour": 14,
+       "load": 11
+      },
+      {
+       "weekday": "Tue",
+       "hour": 15,
+       "load": 18
+      },
+      {
+       "weekday": "Tue",
+       "hour": 16,
+       "load": 25
+      },
+      {
+       "weekday": "Tue",
+       "hour": 17,
+       "load": 32
+      },
+      {
+       "weekday": "Wed",
+       "hour": 8,
+       "load": 32
+      },
+      {
+       "weekday": "Wed",
+       "hour": 9,
+       "load": 39
+      },
+      {
+       "weekday": "Wed",
+       "hour": 10,
+       "load": 46
+      },
+      {
+       "weekday": "Wed",
+       "hour": 11,
+       "load": 3
+      },
+      {
+       "weekday": "Wed",
+       "hour": 12,
+       "load": 10
+      },
+      {
+       "weekday": "Wed",
+       "hour": 13,
+       "load": 17
+      },
+      {
+       "weekday": "Wed",
+       "hour": 14,
+       "load": 24
+      },
+      {
+       "weekday": "Wed",
+       "hour": 15,
+       "load": 31
+      },
+      {
+       "weekday": "Wed",
+       "hour": 16,
+       "load": 38
+      },
+      {
+       "weekday": "Wed",
+       "hour": 17,
+       "load": 45
+      },
+      {
+       "weekday": "Thu",
+       "hour": 8,
+       "load": 45
+      },
+      {
+       "weekday": "Thu",
+       "hour": 9,
+       "load": 2
+      },
+      {
+       "weekday": "Thu",
+       "hour": 10,
+       "load": 9
+      },
+      {
+       "weekday": "Thu",
+       "hour": 11,
+       "load": 16
+      },
+      {
+       "weekday": "Thu",
+       "hour": 12,
+       "load": 23
+      },
+      {
+       "weekday": "Thu",
+       "hour": 13,
+       "load": 30
+      },
+      {
+       "weekday": "Thu",
+       "hour": 14,
+       "load": 37
+      },
+      {
+       "weekday": "Thu",
+       "hour": 15,
+       "load": 44
+      },
+      {
+       "weekday": "Thu",
+       "hour": 16,
+       "load": 1
+      },
+      {
+       "weekday": "Thu",
+       "hour": 17,
+       "load": 8
+      },
+      {
+       "weekday": "Fri",
+       "hour": 8,
+       "load": 8
+      },
+      {
+       "weekday": "Fri",
+       "hour": 9,
+       "load": 15
+      },
+      {
+       "weekday": "Fri",
+       "hour": 10,
+       "load": 22
+      },
+      {
+       "weekday": "Fri",
+       "hour": 11,
+       "load": 29
+      },
+      {
+       "weekday": "Fri",
+       "hour": 12,
+       "load": 36
+      },
+      {
+       "weekday": "Fri",
+       "hour": 13,
+       "load": 43
+      },
+      {
+       "weekday": "Fri",
+       "hour": 14,
+       "load": 0
+      },
+      {
+       "weekday": "Fri",
+       "hour": 15,
+       "load": 7
+      },
+      {
+       "weekday": "Fri",
+       "hour": 16,
+       "load": 14
+      },
+      {
+       "weekday": "Fri",
+       "hour": 17,
+       "load": 21
+      }
+     ]
+    },
+    "mark": "rect",
+    "encoding": {
+     "x": {
+      "field": "hour",
+      "type": "ordinal"
+     },
+     "y": {
+      "field": "weekday",
+      "type": "nominal"
+     },
+     "color": {
+      "field": "load",
+      "type": "quantitative"
+     }
+    }
+   }
+  },
+  {
+   "note": "config: serif and monospace fonts, a background",
+   "params": {},
+   "chart": {
+    "title": "Sales by region",
+    "background": "#f8f8f0",
+    "config": {
+     "font": "serif",
+     "axis": {
+      "labelFont": "monospace"
+     }
+    },
+    "data": {
+     "values": [
+      {
+       "region": "North",
+       "sales": 28
+      },
+      {
+       "region": "South",
+       "sales": 55
+      },
+      {
+       "region": "East",
+       "sales": 43
+      },
+      {
+       "region": "West",
+       "sales": 91
+      }
+     ]
+    },
+    "mark": "bar",
+    "encoding": {
+     "x": {
+      "field": "region",
+      "type": "nominal"
+     },
+     "y": {
+      "field": "sales",
+      "type": "quantitative"
+     }
+    }
+   }
+  }
+ ]
+}
