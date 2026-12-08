@@ -11,7 +11,6 @@ require (
 	github.com/dop251/goja v0.0.0-20261203221755-2444fb574d84
 	github.com/go-faster/jx v1.2.0
 	github.com/grafana/sobek v0.0.0-20261125131616-0e687e3d4abf
-	github.com/tetratelabs/wazero v1.12.0
 )
 
 require (

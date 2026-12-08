@@ -10,7 +10,6 @@ import (
 	"github.com/ZhijieGears/chart/bench/adapt/goja"
 	"github.com/ZhijieGears/chart/bench/adapt/okage"
 	"github.com/ZhijieGears/chart/bench/adapt/own"
-	"github.com/ZhijieGears/chart/bench/adapt/resvgwasm"
 	"github.com/ZhijieGears/chart/bench/adapt/sobek"
 	"github.com/ZhijieGears/chart/bench/cases"
 	"github.com/ZhijieGears/chart/internal/casejson"
@@ -54,7 +53,6 @@ var Parts = []Part{
 		Check: func(got any, k map[string]any) bool { b, ok := got.([]byte); return ok && chartcase.PNGMatches(b, k) },
 		Candidates: []Candidate{
 			{Name: "okage", Footprint: "okage-png", Prepare: okage.Prepare, Run: okage.Run},
-			{Name: "resvg@wasm", Footprint: "resvgwasm-png", Prepare: resvgwasm.Prepare, Run: resvgwasm.Run},
 		},
 	},
 }
