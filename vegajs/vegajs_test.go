@@ -86,14 +86,37 @@ func TestChartStopsAtItsDeadline(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	spec := bars(deadlineRows)
 	ctx, cancel := context.WithTimeout(context.Background(), 50*time.Millisecond)
 	defer cancel()
 	start := time.Now()
-	if _, err := e.Render(ctx, bars(100000), "en-US", "en-US"); !errors.Is(err, context.DeadlineExceeded) {
+	if _, err := e.Render(ctx, spec, "en-US", "en-US"); !errors.Is(err, context.DeadlineExceeded) {
 		t.Fatalf("err %v, want the deadline", err)
 	}
 	if d := time.Since(start); d > 2*time.Second {
 		t.Errorf("stopped after %v", d)
+	}
+}
+
+// Each Go call into QuickJS clears an interrupt requested before it (modernc.org/quickjs v0.28.0, VM.Interrupt), so a
+// deadline that passes before Render reaches the engine, or between two of its calls, must still stop the chart.
+// Render takes a free slot or the passed deadline at random, so 20 tries take the slot about 10 times.
+func TestChartStopsWhenItsDeadlineHasPassed(t *testing.T) {
+	e, err := New(bundle(t), width)
+	if err != nil {
+		t.Fatal(err)
+	}
+	spec := bars(deadlineRows)
+	ctx, cancel := context.WithDeadline(context.Background(), time.Now())
+	defer cancel()
+	for i := range 20 {
+		start := time.Now()
+		if _, err := e.Render(ctx, spec, "en-US", "en-US"); !errors.Is(err, context.DeadlineExceeded) {
+			t.Fatalf("try %d: err %v, want the deadline", i, err)
+		}
+		if d := time.Since(start); d > 2*time.Second {
+			t.Fatalf("try %d: stopped after %v", i, d)
+		}
 	}
 }
 

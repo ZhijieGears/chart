@@ -12,6 +12,7 @@ import (
 	"runtime"
 	"strings"
 	"sync"
+	gotime "time"
 
 	"modernc.org/quickjs"
 )
@@ -28,6 +29,9 @@ var (
 // error without logging it and draw the chart without its data (200000 bars in 96 MiB, 2026-12-08), so the limit is
 // not the way to refuse large charts.
 const MemoryLimit = 1 << 30
+
+// interruptEvery is how often a VM whose context is done is interrupted again (Render).
+const interruptEvery = 5 * gotime.Millisecond
 
 var ErrTooLarge = errors.New("the chart needs more memory than the limit of one chart")
 
@@ -112,8 +116,24 @@ func (e *Engine) Render(ctx context.Context, spec []byte, number, time string) (
 	if err != nil {
 		return Result{}, err
 	}
-	stop := context.AfterFunc(ctx, vm.Interrupt)
+	// Each Go call into QuickJS clears an interrupt requested before it (modernc.org/quickjs v0.28.0, VM.Interrupt), and
+	// run makes several calls, so once the context is done the VM is interrupted again until run returns: a deadline
+	// that passes before a call starts must still stop it.
+	ran := make(chan struct{})
+	stop := context.AfterFunc(ctx, func() {
+		tick := gotime.NewTicker(interruptEvery)
+		defer tick.Stop()
+		for {
+			vm.Interrupt()
+			select {
+			case <-ran:
+				return
+			case <-tick.C:
+			}
+		}
+	})
 	r, err := run(vm, spec, number, time)
+	close(ran)
 	if err == nil && r.Failed && (r.Invalid == "" || strings.Contains(r.Invalid, "out of memory")) {
 		// QuickJS 2026-06-04 (modernc.org/libquickjs v0.16.0) throws its InternalError "out of memory" where an allocation
 		// fails (quickjs.c, JS_ThrowOutOfMemory); Vega 6.4.0's dataflow catches it and logs it as an error, without its
