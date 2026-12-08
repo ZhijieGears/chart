@@ -30,7 +30,6 @@ var (
 // not the way to refuse large charts.
 const MemoryLimit = 1 << 30
 
-// interruptEvery is how often a VM whose context is done is interrupted again (Render).
 const interruptEvery = 5 * gotime.Millisecond
 
 var ErrTooLarge = errors.New("the chart needs more memory than the limit of one chart")
