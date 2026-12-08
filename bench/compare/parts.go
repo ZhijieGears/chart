@@ -10,6 +10,8 @@ import (
 	"github.com/ZhijieGears/chart/bench/adapt/goja"
 	"github.com/ZhijieGears/chart/bench/adapt/okage"
 	"github.com/ZhijieGears/chart/bench/adapt/own"
+	"github.com/ZhijieGears/chart/bench/adapt/qjs"
+	"github.com/ZhijieGears/chart/bench/adapt/sobek"
 	"github.com/ZhijieGears/chart/bench/cases"
 	"github.com/ZhijieGears/chart/internal/casejson"
 )
@@ -44,6 +46,8 @@ var Parts = []Part{
 		Candidates: []Candidate{
 			{Name: Own, Footprint: "own-svg", Prepare: own.Prepare, Run: own.Run},
 			{Name: "goja", Footprint: "goja-svg", Prepare: goja.Prepare, Run: goja.Run},
+			{Name: "sobek", Footprint: "sobek-svg", Prepare: sobek.Prepare, Run: sobek.Run},
+			{Name: "qjs", Footprint: "qjs-svg", Prepare: qjs.Prepare, Run: qjs.Run},
 		},
 	},
 	{

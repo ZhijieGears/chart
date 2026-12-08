@@ -45,9 +45,9 @@
 
 现在的状态（第一轮）：两个部分都“进行中”，候选、用例与测量程序已齐，等协调的会话计时。
 
-- svg：通过适配的是自己写（Vega 在 QuickJS 里）、goja（同样的 JavaScript 在 goja 里）与 vl-convert（Rust 加 V8，要单独的进程）。vl-convert 若领先，下一步按 2.3 节第二步量它的交付形态（单独的服务）再和进程内的两个比。
-- png：okage（纯 Go）与 resvg 0.51.0（Rust）都过 28 个用例。
-- 测试与测量程序：`bench/adapt/own`、`bench/adapt/goja`、`bench/adapt/okage`，原生的 `bench/vl-convert-native`（Python，`uv`）与 `bench/resvg-native`（Rust）；两个原生程序用 `bench/fonts.sh` 从 gearkit 的缓存解出同样的字体。
+- svg：通过适配的是自己写（Vega 在 modernc.org/quickjs 里）、goja 与 sobek（同样的 JavaScript 在 goja 与它的分支 sobek 里）、qjs（QuickJS-NG 编成 WebAssembly、由 wazero 跑）与 vl-convert（Rust 加 V8，要单独的进程）。vl-convert 若领先，下一步按 2.3 节第二步量它的交付形态（单独的服务）再和进程内的两个比。
+- png：okage（纯 Go）与 resvg 0.51.0（Rust）都过 28 个用例；resvg 若领先，交付形态是编成 WebAssembly、由 wazero 跑。
+- 测试与测量程序：`bench/adapt/own`、`bench/adapt/goja`、`bench/adapt/sobek`、`bench/adapt/qjs`、`bench/adapt/okage`，原生的 `bench/vl-convert-native`（Python，`uv`）与 `bench/resvg-native`（Rust）；两个原生程序用 `bench/fonts.sh` 从 gearkit 的缓存解出同样的字体；resvg 的程序把字体读进堆里，与 Gear 一样，常驻内存的读数才算上字体（fontdb 默认按内存映射读文件，计数的分配器看不到）。
 
 ## 版本
 
