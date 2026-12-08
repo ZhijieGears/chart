@@ -1,0 +1,91 @@
+# power profile: performance (was performance)
+# go version go1.27.4 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit a15e920; 2026-12-08T22:40:34Z
+# parts: svg, png; load: true; round 1 of 2
+goos: linux
+goarch: amd64
+pkg: github.com/ZhijieGears/chart/bench/compare
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkParts/svg/c0-12      	       2	    174363 B/value	      2170 allocs/value	  30920911 cpu-ns/value	  30808652 ns/value
+BenchmarkParts/svg/c0-12      	       2	    173867 B/value	      2168 allocs/value	  30012714 cpu-ns/value	  29883320 ns/value
+BenchmarkParts/svg/c0-12      	       2	    173876 B/value	      2168 allocs/value	  32485946 cpu-ns/value	  32409888 ns/value
+BenchmarkParts/svg/c0-12      	       2	    173941 B/value	      2171 allocs/value	  31367625 cpu-ns/value	  31251667 ns/value
+BenchmarkParts/svg/c0-12      	       2	    173915 B/value	      2170 allocs/value	  28914446 cpu-ns/value	  28800726 ns/value
+BenchmarkParts/svg/c1-12      	       1	  26720923 B/value	    461374 allocs/value	  55856821 cpu-ns/value	  43891093 ns/value
+BenchmarkParts/svg/c1-12      	       1	  26711631 B/value	    461372 allocs/value	  54525964 cpu-ns/value	  42936067 ns/value
+BenchmarkParts/svg/c1-12      	       1	  26716959 B/value	    461379 allocs/value	  55746857 cpu-ns/value	  43980677 ns/value
+BenchmarkParts/svg/c1-12      	       1	  26715445 B/value	    461374 allocs/value	  54978679 cpu-ns/value	  43332222 ns/value
+BenchmarkParts/svg/c1-12      	       1	  26719181 B/value	    461380 allocs/value	  55046750 cpu-ns/value	  43284682 ns/value
+BenchmarkParts/svg/c2-12      	       1	  26773886 B/value	    461235 allocs/value	  55683143 cpu-ns/value	  43352130 ns/value
+BenchmarkParts/svg/c2-12      	       1	  26765193 B/value	    461220 allocs/value	  55192536 cpu-ns/value	  43080614 ns/value
+BenchmarkParts/svg/c2-12      	       1	  26770031 B/value	    461234 allocs/value	  55177143 cpu-ns/value	  42947759 ns/value
+BenchmarkParts/svg/c2-12      	       1	  26772652 B/value	    461243 allocs/value	  56091286 cpu-ns/value	  43868291 ns/value
+BenchmarkParts/svg/c2-12      	       1	  26769934 B/value	    461237 allocs/value	  55958250 cpu-ns/value	  43865992 ns/value
+BenchmarkParts/svg/c3-12      	       1	   2138888 B/value	       188.6 allocs/value	  65281857 cpu-ns/value	  64826004 ns/value
+BenchmarkParts/svg/c3-12      	       1	   2138702 B/value	       188.4 allocs/value	  65360357 cpu-ns/value	  65224768 ns/value
+BenchmarkParts/svg/c3-12      	       1	   2138888 B/value	       188.6 allocs/value	  63674929 cpu-ns/value	  63474079 ns/value
+BenchmarkParts/svg/c3-12      	       1	   2138888 B/value	       188.6 allocs/value	  66588107 cpu-ns/value	  66385859 ns/value
+BenchmarkParts/svg/c3-12      	       1	   2138888 B/value	       188.6 allocs/value	  64518857 cpu-ns/value	  64300786 ns/value
+BenchmarkParts/png/c0-12      	       8	   3823504 B/value	      7942 allocs/value	   6225393 cpu-ns/value	   4528890 ns/value
+BenchmarkParts/png/c0-12      	       9	   3820743 B/value	      7942 allocs/value	   6184698 cpu-ns/value	   4451334 ns/value
+BenchmarkParts/png/c0-12      	       8	   3820054 B/value	      7942 allocs/value	   6308612 cpu-ns/value	   4594641 ns/value
+BenchmarkParts/png/c0-12      	       8	   3822315 B/value	      7942 allocs/value	   6346402 cpu-ns/value	   4696589 ns/value
+BenchmarkParts/png/c0-12      	       8	   3823637 B/value	      7942 allocs/value	   6296107 cpu-ns/value	   4601405 ns/value
+PASS
+ok  	github.com/ZhijieGears/chart/bench/compare	63.380s
+native	svg	vl-convert	mem 169160704
+native	svg	vl-convert	value 5254492 7237920 15175
+native	svg	vl-convert	value 4771417 6448705 15175
+native	svg	vl-convert	value 4964839 6834112 15175
+native	svg	vl-convert	value 5218793 7148356 15175
+native	svg	vl-convert	value 5078761 6829616 15175
+native	svg	vl-convert	cases 28/28
+native	png	resvg	mem 21122693
+native	png	resvg	value 2790517 2789600 2090761
+native	png	resvg	value 2496230 2493714 2090761
+native	png	resvg	value 2483111 2481392 2090761
+native	png	resvg	value 2422202 2420264 2090761
+native	png	resvg	value 2443151 2439542 2090761
+native	png	resvg	cases 28/28
+footprint baseline heap_bytes 488512
+footprint own-svg heap_bytes 32529344
+footprint goja-svg heap_bytes 50695600
+footprint sobek-svg heap_bytes 51017232
+footprint qjs-svg heap_bytes 45287360
+footprint okage-png heap_bytes 29909008
+load-all ns 181733737 cpu 184658000 heap_bytes 3263272
+load-all ns 184782400 cpu 187745000 heap_bytes 3263336
+load-all ns 181736569 cpu 183416000 heap_bytes 3263192
+load-all ns 182030608 cpu 184418000 heap_bytes 3263352
+load-all ns 186842695 cpu 188964000 heap_bytes 3263224
+load-unit fonts ns 369188 cpu 451000 heap_bytes 6712
+load-unit fonts ns 412199 cpu 643000 heap_bytes 6600
+load-unit fonts ns 368350 cpu 423000 heap_bytes 6600
+load-unit fonts ns 566019 cpu 687000 heap_bytes 6648
+load-unit fonts ns 333701 cpu 366000 heap_bytes 6600
+load-unit liberation ns 45512 cpu 50000 heap_bytes 384
+load-unit liberation ns 61128 cpu 65000 heap_bytes 416
+load-unit liberation ns 60262 cpu 65000 heap_bytes 384
+load-unit liberation ns 47211 cpu 73000 heap_bytes 384
+load-unit liberation ns 55419 cpu 76000 heap_bytes 400
+load-unit noto-sans-arabic ns 42530 cpu 45000 heap_bytes 384
+load-unit noto-sans-arabic ns 57404 cpu 62000 heap_bytes 400
+load-unit noto-sans-arabic ns 47885 cpu 60000 heap_bytes 400
+load-unit noto-sans-arabic ns 55211 cpu 67000 heap_bytes 400
+load-unit noto-sans-arabic ns 48756 cpu 58000 heap_bytes 400
+load-unit noto-sans-cjk-sc ns 42845 cpu 46000 heap_bytes 400
+load-unit noto-sans-cjk-sc ns 46987 cpu 51000 heap_bytes 400
+load-unit noto-sans-cjk-sc ns 73203 cpu 106000 heap_bytes 400
+load-unit noto-sans-cjk-sc ns 35484 cpu 43000 heap_bytes 400
+load-unit noto-sans-cjk-sc ns 65064 cpu 81000 heap_bytes 400
+load-unit noto-sans-hebrew ns 38615 cpu 47000 heap_bytes 384
+load-unit noto-sans-hebrew ns 41998 cpu 46000 heap_bytes 384
+load-unit noto-sans-hebrew ns 43040 cpu 97000 heap_bytes 416
+load-unit noto-sans-hebrew ns 67765 cpu 72000 heap_bytes 400
+load-unit noto-sans-hebrew ns 38564 cpu 58000 heap_bytes 416
+load-unit vega ns 179690287 cpu 181316000 heap_bytes 3261608
+load-unit vega ns 190566449 cpu 193219000 heap_bytes 3261576
+load-unit vega ns 181148706 cpu 183537000 heap_bytes 3261576
+load-unit vega ns 179154930 cpu 181139000 heap_bytes 3261784
+load-unit vega ns 183675917 cpu 186322000 heap_bytes 3261752
+# other programs used 0.87 cores during the round

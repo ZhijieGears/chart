@@ -1,0 +1,48 @@
+# power profile: performance (was performance)
+# go version go1.27.4 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit a15e920; 2026-12-08T22:42:30Z
+# parts: svg, png; load: true; round 2 of 2
+goos: linux
+goarch: amd64
+pkg: github.com/ZhijieGears/chart/bench/compare
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkParts/svg/c0-12      	       2	    174354 B/value	      2170 allocs/value	  29658375 cpu-ns/value	  29550247 ns/value
+BenchmarkParts/svg/c0-12      	       2	    173858 B/value	      2168 allocs/value	  31704554 cpu-ns/value	  31614429 ns/value
+BenchmarkParts/svg/c0-12      	       2	    173719 B/value	      2168 allocs/value	  30502946 cpu-ns/value	  30394812 ns/value
+BenchmarkParts/svg/c0-12      	       2	    173716 B/value	      2168 allocs/value	  29595696 cpu-ns/value	  29484464 ns/value
+BenchmarkParts/svg/c0-12      	       2	    173830 B/value	      2170 allocs/value	  30085429 cpu-ns/value	  29953169 ns/value
+BenchmarkParts/svg/c1-12      	       1	  26715516 B/value	    461372 allocs/value	  57794071 cpu-ns/value	  44114066 ns/value
+BenchmarkParts/svg/c1-12      	       1	  26713651 B/value	    461370 allocs/value	  55479536 cpu-ns/value	  43940594 ns/value
+BenchmarkParts/svg/c1-12      	       1	  26716289 B/value	    461378 allocs/value	  56421607 cpu-ns/value	  44379696 ns/value
+BenchmarkParts/svg/c1-12      	       1	  26717763 B/value	    461380 allocs/value	  54645786 cpu-ns/value	  43165316 ns/value
+BenchmarkParts/svg/c1-12      	       1	  26717228 B/value	    461381 allocs/value	  55183393 cpu-ns/value	  44085211 ns/value
+BenchmarkParts/svg/c2-12      	       1	  26772851 B/value	    461236 allocs/value	  57296286 cpu-ns/value	  44791803 ns/value
+BenchmarkParts/svg/c2-12      	       1	  26767247 B/value	    461224 allocs/value	  55206571 cpu-ns/value	  42889761 ns/value
+BenchmarkParts/svg/c2-12      	       1	  26767859 B/value	    461233 allocs/value	  56710821 cpu-ns/value	  44500311 ns/value
+BenchmarkParts/svg/c2-12      	       1	  26770555 B/value	    461238 allocs/value	  57639929 cpu-ns/value	  45476394 ns/value
+BenchmarkParts/svg/c2-12      	       1	  26772935 B/value	    461241 allocs/value	  55381393 cpu-ns/value	  43297525 ns/value
+BenchmarkParts/svg/c3-12      	       1	   2138893 B/value	       188.7 allocs/value	  66370821 cpu-ns/value	  65809281 ns/value
+BenchmarkParts/svg/c3-12      	       1	   2138888 B/value	       188.6 allocs/value	  66623250 cpu-ns/value	  66423150 ns/value
+BenchmarkParts/svg/c3-12      	       1	   2138702 B/value	       188.4 allocs/value	  65992179 cpu-ns/value	  65770185 ns/value
+BenchmarkParts/svg/c3-12      	       1	   2138888 B/value	       188.6 allocs/value	  66147500 cpu-ns/value	  66026858 ns/value
+BenchmarkParts/svg/c3-12      	       1	   2138888 B/value	       188.6 allocs/value	  65844357 cpu-ns/value	  65668332 ns/value
+BenchmarkParts/png/c0-12      	       8	   3823834 B/value	      7942 allocs/value	   6427656 cpu-ns/value	   4710902 ns/value
+BenchmarkParts/png/c0-12      	       9	   3821178 B/value	      7942 allocs/value	   6205159 cpu-ns/value	   4465564 ns/value
+BenchmarkParts/png/c0-12      	       9	   3821297 B/value	      7942 allocs/value	   6131885 cpu-ns/value	   4411578 ns/value
+BenchmarkParts/png/c0-12      	       9	   3822020 B/value	      7942 allocs/value	   6120016 cpu-ns/value	   4398129 ns/value
+BenchmarkParts/png/c0-12      	       9	   3819327 B/value	      7942 allocs/value	   6118321 cpu-ns/value	   4412742 ns/value
+PASS
+ok  	github.com/ZhijieGears/chart/bench/compare	63.869s
+native	svg	vl-convert	value 5132904 8593644 15175
+native	svg	vl-convert	value 4542976 6529191 15175
+native	svg	vl-convert	value 4450461 6125418 15175
+native	svg	vl-convert	value 4356298 6377499 15175
+native	svg	vl-convert	value 4324369 6251344 15175
+native	svg	vl-convert	cases 28/28
+native	png	resvg	value 2390472 2390142 2090761
+native	png	resvg	value 2357913 2357728 2090761
+native	png	resvg	value 2410740 2410742 2090761
+native	png	resvg	value 2371088 2371028 2090761
+native	png	resvg	value 2366227 2364792 2090761
+native	png	resvg	cases 28/28
+# other programs used 0.64 cores during the round
