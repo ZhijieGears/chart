@@ -1,0 +1,27 @@
+# power profile: performance (was performance)
+# go version go1.27.4 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit 4ccee5f; 2026-12-08T22:58:03Z
+# parts: png; load: false; round 2 of 2
+goos: linux
+goarch: amd64
+pkg: github.com/ZhijieGears/chart/bench/compare
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkParts/png/c0-12      	       9	   3824385 B/value	      7943 allocs/value	   4578567 cpu-ns/value	   4217729 ns/value
+BenchmarkParts/png/c0-12      	       9	   3825257 B/value	      7943 allocs/value	   4564825 cpu-ns/value	   4214098 ns/value
+BenchmarkParts/png/c0-12      	       9	   3824884 B/value	      7943 allocs/value	   4589774 cpu-ns/value	   4236891 ns/value
+BenchmarkParts/png/c0-12      	       9	   3823612 B/value	      7943 allocs/value	   4557933 cpu-ns/value	   4204240 ns/value
+BenchmarkParts/png/c0-12      	       9	   3823910 B/value	      7943 allocs/value	   4711159 cpu-ns/value	   4347623 ns/value
+BenchmarkParts/png/c1-12      	       4	      8401 B/value	        10.00 allocs/value	  10195223 cpu-ns/value	  10108325 ns/value
+BenchmarkParts/png/c1-12      	       4	      8401 B/value	        10.00 allocs/value	   9990188 cpu-ns/value	   9948940 ns/value
+BenchmarkParts/png/c1-12      	       4	      8401 B/value	        10.00 allocs/value	  10038527 cpu-ns/value	   9999215 ns/value
+BenchmarkParts/png/c1-12      	       4	      8401 B/value	        10.00 allocs/value	   9964375 cpu-ns/value	   9933471 ns/value
+BenchmarkParts/png/c1-12      	       4	      8401 B/value	        10.00 allocs/value	   9971982 cpu-ns/value	   9932889 ns/value
+PASS
+ok  	github.com/ZhijieGears/chart/bench/compare	13.868s
+native	png	resvg	value 2336191 2334978 2090761
+native	png	resvg	value 2306968 2306350 2090761
+native	png	resvg	value 2305312 2305200 2090761
+native	png	resvg	value 2296904 2296650 2090761
+native	png	resvg	value 2299726 2299421 2090761
+native	png	resvg	cases 28/28
+# other programs used 0.24 cores during the round

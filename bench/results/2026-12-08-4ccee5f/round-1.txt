@@ -1,0 +1,31 @@
+# power profile: performance (was performance)
+# go version go1.27.4 linux/amd64; 12th Gen Intel(R) Core(TM) i5-12450H; 7.0.0-42-generic
+# commit 4ccee5f; 2026-12-08T22:57:44Z
+# parts: png; load: false; round 1 of 2
+goos: linux
+goarch: amd64
+pkg: github.com/ZhijieGears/chart/bench/compare
+cpu: 12th Gen Intel(R) Core(TM) i5-12450H
+BenchmarkParts/png/c0-12      	       9	   3828375 B/value	      7943 allocs/value	   4627790 cpu-ns/value	   4251978 ns/value
+BenchmarkParts/png/c0-12      	       9	   3824819 B/value	      7943 allocs/value	   4529980 cpu-ns/value	   4193523 ns/value
+BenchmarkParts/png/c0-12      	       9	   3823578 B/value	      7943 allocs/value	   4551754 cpu-ns/value	   4209142 ns/value
+BenchmarkParts/png/c0-12      	       9	   3826599 B/value	      7943 allocs/value	   4579817 cpu-ns/value	   4235460 ns/value
+BenchmarkParts/png/c0-12      	       9	   3826133 B/value	      7943 allocs/value	   4545710 cpu-ns/value	   4187634 ns/value
+BenchmarkParts/png/c1-12      	       4	      8401 B/value	        10.01 allocs/value	  10111964 cpu-ns/value	  10031572 ns/value
+BenchmarkParts/png/c1-12      	       4	      8401 B/value	        10.00 allocs/value	  10001295 cpu-ns/value	   9960149 ns/value
+BenchmarkParts/png/c1-12      	       4	      8401 B/value	        10.00 allocs/value	   9989321 cpu-ns/value	   9950540 ns/value
+BenchmarkParts/png/c1-12      	       4	      8401 B/value	        10.00 allocs/value	  10009375 cpu-ns/value	   9969600 ns/value
+BenchmarkParts/png/c1-12      	       4	      8401 B/value	        10.00 allocs/value	   9987768 cpu-ns/value	   9949652 ns/value
+PASS
+ok  	github.com/ZhijieGears/chart/bench/compare	13.836s
+native	png	resvg	mem 21122693
+native	png	resvg	value 2350571 2332628 2090761
+native	png	resvg	value 2297115 2297014 2090761
+native	png	resvg	value 2296117 2294885 2090761
+native	png	resvg	value 2301937 2301757 2090761
+native	png	resvg	value 2294451 2294364 2090761
+native	png	resvg	cases 28/28
+footprint baseline heap_bytes 494136
+footprint okage-png heap_bytes 29909584
+footprint resvgwasm-png heap_bytes 32916936
+# other programs used 0.12 cores during the round
