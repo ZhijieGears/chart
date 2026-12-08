@@ -141,7 +141,18 @@ fn main() {
     }
     let before = LIVE.load(Ordering::Relaxed);
     let mut db = fontdb::Database::new();
-    db.load_fonts_dir(&fonts);
+    // The font files are read onto the heap as the Gear holds them (fonts.Load), not memory-mapped as fontdb's
+    // load_fonts_dir does with resvg's default features: mapped files are outside the counting allocator, so `mem`
+    // would leave the fonts out (it read 8839 B).
+    let mut files: Vec<_> = std::fs::read_dir(&fonts)
+        .unwrap()
+        .map(|e| e.unwrap().path())
+        .filter(|p| p.extension().is_some_and(|x| x == "ttf" || x == "otf"))
+        .collect();
+    files.sort();
+    for f in files {
+        db.load_font_data(std::fs::read(f).unwrap());
+    }
     db.set_sans_serif_family("Liberation Sans");
     db.set_serif_family("Liberation Serif");
     db.set_monospace_family("Liberation Mono");
