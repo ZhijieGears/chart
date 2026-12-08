@@ -1,7 +1,7 @@
 github.com/Masterminds/semver/v3 v3.5.0 h1:kQceYJfbupGfZOKZQg0kou0DgAKhzDg2NZPAwZ/2OOE=
 github.com/Masterminds/semver/v3 v3.5.0/go.mod h1:4V+yj/TJE1HU9XfppCwVMZq3I84lprf4nC11bSS5beM=
-github.com/ZhijieGears/devkit/go v0.16.0 h1:kR7cz/XXA7h4ZjrusXhwo3jLKIeSzt6cYHpA3VNI5Iw=
-github.com/ZhijieGears/devkit/go v0.16.0/go.mod h1:PP+5/ZLPkJgU3gdPQoIf4XJOVowAGXrJ35RWKHynSG8=
+github.com/ZhijieGears/devkit/go v0.16.1 h1:oXEgRYwuqmMQb5OzhiQX8p5Y47eZ6Jq0v9haIGf1wew=
+github.com/ZhijieGears/devkit/go v0.16.1/go.mod h1:PP+5/ZLPkJgU3gdPQoIf4XJOVowAGXrJ35RWKHynSG8=
 github.com/ZhijieGears/gearkit/go v0.5.1 h1:1pksVPHIcyJDcuHlYfIfPoErijFEpSlF8QnE6DLdk9o=
 github.com/ZhijieGears/gearkit/go v0.5.1/go.mod h1:7ltc2zUQ8sFJIyxahunkOBYz/YnXPehSgrwC6/ch0Wo=
 github.com/cespare/xxhash/v2 v2.3.0 h1:UL815xU9SqsFlibzuggzjXhog7bL6oX9BbNZnL2UFvs=

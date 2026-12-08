@@ -6,7 +6,7 @@ replace github.com/ZhijieGears/chart => ../
 
 require (
 	github.com/ZhijieGears/chart v0.0.0
-	github.com/ZhijieGears/devkit/go v0.16.0
+	github.com/ZhijieGears/devkit/go v0.16.1
 	github.com/ZhijieGears/gearkit/go v0.5.1
 	github.com/dop251/goja v0.0.0-20261203221755-2444fb574d84
 	github.com/go-faster/jx v1.2.0
