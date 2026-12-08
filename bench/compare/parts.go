@@ -10,7 +10,7 @@ import (
 	"github.com/ZhijieGears/chart/bench/adapt/goja"
 	"github.com/ZhijieGears/chart/bench/adapt/okage"
 	"github.com/ZhijieGears/chart/bench/adapt/own"
-	"github.com/ZhijieGears/chart/bench/adapt/qjs"
+	"github.com/ZhijieGears/chart/bench/adapt/resvgwasm"
 	"github.com/ZhijieGears/chart/bench/adapt/sobek"
 	"github.com/ZhijieGears/chart/bench/cases"
 	"github.com/ZhijieGears/chart/internal/casejson"
@@ -47,7 +47,6 @@ var Parts = []Part{
 			{Name: Own, Footprint: "own-svg", Prepare: own.Prepare, Run: own.Run},
 			{Name: "goja", Footprint: "goja-svg", Prepare: goja.Prepare, Run: goja.Run},
 			{Name: "sobek", Footprint: "sobek-svg", Prepare: sobek.Prepare, Run: sobek.Run},
-			{Name: "qjs", Footprint: "qjs-svg", Prepare: qjs.Prepare, Run: qjs.Run},
 		},
 	},
 	{
@@ -55,6 +54,7 @@ var Parts = []Part{
 		Check: func(got any, k map[string]any) bool { b, ok := got.([]byte); return ok && chartcase.PNGMatches(b, k) },
 		Candidates: []Candidate{
 			{Name: "okage", Footprint: "okage-png", Prepare: okage.Prepare, Run: okage.Run},
+			{Name: "resvg@wasm", Footprint: "resvgwasm-png", Prepare: resvgwasm.Prepare, Run: resvgwasm.Run},
 		},
 	},
 }

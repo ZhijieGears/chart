@@ -9,9 +9,9 @@ require (
 	github.com/ZhijieGears/devkit/go v0.16.1
 	github.com/ZhijieGears/gearkit/go v0.5.1
 	github.com/dop251/goja v0.0.0-20261203221755-2444fb574d84
-	github.com/fastschema/qjs v0.0.6
 	github.com/go-faster/jx v1.2.0
 	github.com/grafana/sobek v0.0.0-20261125131616-0e687e3d4abf
+	github.com/tetratelabs/wazero v1.12.0
 )
 
 require (
@@ -33,7 +33,6 @@ require (
 	github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec // indirect
 	github.com/segmentio/asm v1.2.1 // indirect
 	github.com/shopspring/decimal v1.6.0 // indirect
-	github.com/tetratelabs/wazero v1.9.0 // indirect
 	github.com/xo/okage v0.26.0 // indirect
 	go.opentelemetry.io/auto/sdk v1.2.1 // indirect
 	go.opentelemetry.io/otel v1.47.0 // indirect
