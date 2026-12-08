@@ -43,11 +43,11 @@
 - `bench/load`：量加载（`gearbench -load`）：装上已发布的数据包，项目提供的表（`gear.yaml` 的 `provided`）从 `tests/data/<表>.csv` 的样例行建出来。
 - 别的语言按原生方式量的候选列在 `bench/native.yaml`。
 
-现在的状态：svg 选定、png 在量 resvg 的交付形态。数字与每个落选的理由在 `candidates.yaml`；读数是 2026-12-08 在 a15e920 上两轮的（`bench/results/`），别的程序占 0.64–0.87 核。
+结论（两个部分都已选定；每个候选的读数与落选的理由在 `candidates.yaml`，原始输出在 `bench/results/`，两轮之间 vl-convert 相差 13%，其余不到 5%，都改变不了结论）：
 
 - svg：自己写（Vega 在 modernc.org/quickjs 里）每张图 30.0–30.8 ms、常驻 32 MB，比 goja、sobek（约 44 ms、50 MB）与 qjs（QuickJS-NG 在 wazero 里，约 65 ms）都快。vl-convert 原生快 6 倍（4.5–5.1 ms），但它的速度来自 V8 的 JIT：WebAssembly 里跑不了 JIT，进程内要 cgo，单独的服务要多一个 169 MB 的进程；每张图 30 ms 在一个请求里足够，所以 Gear 自己跑 Vega。换 Vega、QuickJS 或 goja 的大版本时复测。
-- png：resvg 0.51.0 原生每张 2.37–2.48 ms，okage 4.4–4.6 ms，所以量 resvg 的交付形态 `resvg@wasm`：`data/resvg` 的胶水（`src/lib.rs`）按 `data/recipes.go` 的配方 `resvg` 用 Rust 1.99.1 编成 wasm32-wasip1（可复现，两次构建 sha256 相同），由 wazero v1.12.0 跑、字体装在实例里。它不比 okage 慢就选它（先发原始文件 `resvg.wasm`，再合并），否则留 okage。
-- 测试与测量程序：`bench/adapt/own`、`bench/adapt/goja`、`bench/adapt/sobek`、`bench/adapt/okage`、`bench/adapt/resvgwasm`，原生的 `bench/vl-convert-native`（Python，`uv`）与 `bench/resvg-native`（Rust）；两个原生程序用 `bench/fonts.sh` 从 gearkit 的缓存解出同样的字体；resvg 的程序把字体读进堆里，与 Gear 一样，常驻内存的读数才算上字体（fontdb 默认按内存映射读文件，计数的分配器看不到）。qjs 量过之后离开了 `bench/`：v0.0.6 在 wazero v1.12.0 下实例化失败，而 launchpad 的进程里只有一个 wazero 版本。
+- png：okage 每张 4.21–4.22 ms、常驻 29.4 MB。resvg 0.51.0 原生更快（2.30–2.31 ms），但能放进 Go 的 Gear 的形态是 WebAssembly：编成 wasm32-wasip1、由 wazero v1.12.0 跑的 `resvg@wasm` 每张 9.95–9.96 ms，慢 2.4 倍，而且同时画几张就要几个各带一份字体（约 21 MB）的实例。代码在标签 `tried/resvg-wasm`。okage 或 wazero 换大版本时复测。
+- 测试与测量程序：`bench/adapt/own`、`bench/adapt/goja`、`bench/adapt/sobek`、`bench/adapt/okage`，原生的 `bench/vl-convert-native`（Python，`uv`）与 `bench/resvg-native`（Rust）；两个原生程序用 `bench/fonts.sh` 从 gearkit 的缓存解出同样的字体；resvg 的程序把字体读进堆里，与 Gear 一样，常驻内存的读数才算上字体（fontdb 默认按内存映射读文件，计数的分配器看不到）。qjs 量过之后离开了 `bench/`：v0.0.6 在 wazero v1.12.0 下实例化失败，而 launchpad 的进程里只有一个 wazero 版本。
 
 ## 版本
 
