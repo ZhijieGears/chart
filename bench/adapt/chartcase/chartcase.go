@@ -166,9 +166,10 @@ func ref(c map[string]any) drawing {
 	if err != nil {
 		panic(err)
 	}
-	d, ok := r[c["note"].(string)]
+	note, _ := c["note"].(string)
+	d, ok := r[note]
 	if !ok {
-		panic("no reference drawing for " + c["note"].(string))
+		panic("no reference drawing for " + note)
 	}
 	return d
 }
