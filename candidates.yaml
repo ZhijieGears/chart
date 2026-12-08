@@ -1,0 +1,4 @@
+# The record of launchpad docs/platform/gears.md section 2.3, in the fields of devkit's README (candidates.yaml).
+lang: go
+functions:
+  "服务端渲染图表成 SVG、PNG：折线、柱、饼、散点、甘特、热力": []
